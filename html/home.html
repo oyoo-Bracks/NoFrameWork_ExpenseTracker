@@ -10,12 +10,17 @@
         <h1>Expense Tracker</h1>
 
         <p class="income-label">Income:</p>
-        <h4 class="income-display">Income: $0.00</h4>
+        <h4 class="income-display"></h4>
+        <button class="button-clear-income">Clear Income</button>
+        <select name="currency" class="currency-select">
+            <option value="PHP">PHP</option>
+            <option value="USD">USD</option>
+        </select>
 
-        <input data-currency="USD" min="0" step="50" type="number" class="input-income" placeholder="Enter income amount">
-
+        <input name="input-income" data-currency="USD" min="0" step="50" type="number" class="input-income" placeholder="Enter income amount">
+        
         <button class="button-add-income">Add Income</button>
-
+    
         <p class="remaining-label">Remaining:</p>
         <h4 class="remaining-display">Remaining: $0.00</h4>
 

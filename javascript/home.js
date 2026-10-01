@@ -1,12 +1,15 @@
-import { addIncome } from "./income.js";
-import { showExpenseForm, displayExpenseList } from "./displayer.js";
+import { addIncome ,clearIncome} from "./income.js";
+import { showExpenseForm, updateExpenseListDisplay, updateIncomeDisplay, updateRemainingDisplay } from "./displayer.js";
 import { clearExpenses } from "./expense.js";
+import {dataState} from "./dataState.js";
 
 // capturing dom elements
 export const buttonAddIncome = document.querySelector('.button-add-income');
 export const buttonAddExpense = document.querySelector('.button-add-expenses');
 export const buttonClearExpenses = document.querySelector('.button-clear-expenses');
+export const buttonClearIncome = document.querySelector('.button-clear-income');
 
+export const selectCurrency = document.querySelector('.currency-select');
 
 export const remainingDisplay = document.querySelector('.remaining-display');
 export const incomeDisplay = document.querySelector('.income-display');
@@ -18,13 +21,24 @@ export const subContainer = document.querySelector('.sub-container');
 
 
 logAll();
-displayExpenseList();
+updateExpenseListDisplay();
+updateRemainingDisplay();
+updateIncomeDisplay();
 
 buttonAddIncome.addEventListener("click", addIncome);
 
 buttonAddExpense.addEventListener("click", showExpenseForm);
 
 buttonClearExpenses.addEventListener("click", clearExpenses);
+
+buttonClearIncome.addEventListener("click", clearIncome);
+
+selectCurrency.addEventListener("change", () => {
+    setLocale();
+    updateRemainingDisplay();
+    updateIncomeDisplay();
+    updateExpenseListDisplay();
+});
 
 
 function logAll() {
@@ -38,4 +52,18 @@ function logAll() {
 
 }
 
+export function setLocale(locale = dataState.locale, currency = dataState.currency) {
+    dataState.currency = selectCurrency.value;
+
+    if (selectCurrency.value === "PHP") {
+        dataState.locale = "en-PH";
+    }
+    else if (selectCurrency.value === "USD") {
+        dataState.locale = "en-US";
+    }
+    
+    updateIncomeDisplay();
+    updateRemainingDisplay();    
+    updateExpenseListDisplay();
+}
 
