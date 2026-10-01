@@ -3,20 +3,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense Tracker</title>
-    <script type="module" src="../js/home.js"></script>
+    <script type="module" src="../javascript/home.js" defer> </script>
 </head>
 <body>
-    <h1>Expense Tracker</h1>
-    <h4>Income: $0.00</h4>
-    <h4>Remaining: $0.00</h4>
+    <div class="main-container">
+        <h1>Expense Tracker</h1>
 
-    <button class="button-add-expenses">Add Expense</button>
-    <button class="button-clear-expenses">Clear Expenses</button>
-    <h5>My Expenses:</h5>
-    
-    <ul class="expense-list">
-        <li>No expenses yet.</li>
-    </ul>
+        <p class="income-label">Income:</p>
+        <h4 class="income-display">Income: $0.00</h4>
 
+        <input data-currency="USD" min="0" step="50" type="number" class="input-income" placeholder="Enter income amount">
+
+        <button class="button-add-income">Add Income</button>
+
+        <p class="remaining-label">Remaining:</p>
+        <h4 class="remaining-display">Remaining: $0.00</h4>
+
+        <button class="button-add-expenses">Add Expense</button>
+
+        <button class="button-clear-expenses">Clear Expenses</button>
+        
+        <h5>My Expenses:</h5>
+        
+        <div class="sub-container">
+            <ul class="expense-list">
+            </ul>
+        </div>
+    </div>
+
+   
 </body>
 </html>
