@@ -1,9 +1,16 @@
 import { dataState } from "./dataState.js";
-import {subContainer, expenseList, incomeDisplay, addEventListenerToButtons} from "./home.js";
-import { deleteExpense, editExpense} from "./expense.js";
+import { expenseList, incomeDisplay} from "./home.js";
 import { removeForm } from "./formOperations.js";
+import { elementBuilder, expenseListElemItemBuilder } from "./elementBuilder.js";
 
 //==========================Display Functions ==========================
+export function updateDisplay() {
+    updateIncomeDisplay();
+    updateRemainingDisplay();
+    updateExpenseListDisplay();
+    showDataStateArray();
+}
+
 export function updateIncomeDisplay(value = dataState.income) {
     incomeDisplay.textContent = formatCurrency(value);
 }
@@ -11,13 +18,6 @@ export function updateIncomeDisplay(value = dataState.income) {
 export function updateRemainingDisplay(value = dataState.remaining) {
     const remainingDisplay = document.querySelector('.remaining-display');
     remainingDisplay.textContent = formatCurrency(value);
-}
-
-export function updateDisplay() {
-    updateIncomeDisplay();
-    updateRemainingDisplay();
-    updateExpenseListDisplay();
-    showDataStateArray();
 }
 
 export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) {
@@ -31,38 +31,10 @@ export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) 
 
     expenseList.replaceChildren();
 
-    for(let expense of dataState.expenseArray) {
+    //append the created list elements to the expenseList ul element
+    for (const expense of expenseArray) {
         expenseList.append(expenseListElemItemBuilder(expense));
     }
-}
-
-//==========================Builder Functions ========================== 
-
-export function elementBuilder(tag, className, textContent) {
-    const element = document.createElement(tag);
-    element.className = className;
-    element.textContent = textContent;
-    return element;
-}
-
-function expenseListElemItemBuilder(expenseObject) {
-    const listElem = elementBuilder("li", "list-item", "");
-    listElem.id = expenseObject.id;
-    const listContainer = elementBuilder("div", "list-container", "");
-    const categoryElem = elementBuilder("span", "list-item-category", expenseObject.category);
-    const descriptionElem = elementBuilder("span", "list-item-description", expenseObject.description);
-    const amountElem = elementBuilder("span", "list-item-amount", formatCurrency(expenseObject.amount));
-    const dateElem = elementBuilder("span", "list-item-date", expenseObject.date.toLocaleString(dataState.locale, { dateStyle: 'short', timeStyle: 'short' }));
-    const editButton = elementBuilder("button", "list-item-edit-button", "Edit");
-    const deleteButton = elementBuilder("button", "list-item-delete-button", "Delete");
-
-    addEventListenerToButtons(deleteButton, "click", deleteExpense, expenseObject.id);
-    addEventListenerToButtons(editButton, "click", editExpense, expenseObject.id);
-
-    listContainer.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem, editButton, deleteButton);
-    listElem.append(listContainer);
-
-    return listElem;
 }
 
 export function formatCurrency(amount) {
@@ -72,9 +44,8 @@ export function formatCurrency(amount) {
 
 export function cancelExpenseInput() {
     console.log("cancel clicked");
-    updateDisplay();
+    removeForm();
 }
-
 
 export function showDataStateArray() {
     console.table("dataState.expenseArray: ", dataState.expenseArray);

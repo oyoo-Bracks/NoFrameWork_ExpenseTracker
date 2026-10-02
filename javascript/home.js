@@ -1,9 +1,9 @@
 import { addIncome ,clearIncome} from "./income.js";
-import { updateExpenseListDisplay, updateIncomeDisplay, updateRemainingDisplay } from "./displayer.js";
-import { clearExpenses, addExpense } from "./expense.js";
+import { updateDisplay, cancelExpenseInput } from "./displayer.js";
+import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
 
-// capturing dom elements
+// =========================DOM Elements ==========================
 export const buttonAddIncome = document.querySelector('.button-add-income');
 export const buttonAddExpense = document.querySelector('.button-add-expenses');
 export const buttonClearExpenses = document.querySelector('.button-clear-expenses');
@@ -22,36 +22,58 @@ export const inputIncome = document.querySelector('.input-income');
 export const subContainer = document.querySelector('.sub-container');
 
 //logAll();
-updateExpenseListDisplay();
-updateRemainingDisplay();
-updateIncomeDisplay();
+startApp();
 
-buttonAddIncome.addEventListener("click", addIncome);
+//==========================Event Listeners ==========================
 
-buttonAddExpense.addEventListener("click", addExpense);
+buttonAddIncome.addEventListener("click", function() {
+    addIncome();
+    updateDisplay();
+});
 
-buttonClearExpenses.addEventListener("click", clearExpenses);
+buttonAddExpense.addEventListener("click", function() {
+    addExpense();
+});
 
-buttonClearIncome.addEventListener("click", clearIncome);
+buttonClearExpenses.addEventListener("click", function() {
+    clearExpenses();
+    updateDisplay();
+});
 
-selectCurrency.addEventListener("change", () => {
+buttonClearIncome.addEventListener("click", function() {
+    clearIncome();
+    updateDisplay();
+});
+
+selectCurrency.addEventListener("change", function() {
     setLocale();
-    updateRemainingDisplay();
-    updateIncomeDisplay();
-    updateExpenseListDisplay();
+});
+
+subContainer.addEventListener("click", function(event) {
+    const button = event.target.closest("button");
+    if (!button) {
+        return;
+    } // Exit if the clicked element is not a button
+    if (button.classList.contains("list-item-delete-button")) {
+        const expenseId = button.closest("li").id;
+        deleteExpense(Number(expenseId));
+        updateDisplay();
+    }
+    if (button.classList.contains("list-item-edit-button")) {
+        const expenseId = button.closest("li").id;
+        editExpense(Number(expenseId));
+    }
+    if (button.classList.contains("cancel-expense-input")) {
+        cancelExpenseInput();
+        updateDisplay();
+    }
 });
 
 
-function logAll() {
-    console.table("Add Income BTN: ", buttonAddIncome);
-    console.table("Add Expense BTN: ", buttonAddExpense);
-    console.table("Clear Expenses BTN: ", buttonClearExpenses);
-    console.table("Remaining Display: ", remainingDisplay);
-    console.table("Income Display: ", incomeDisplay);
-    console.table("Expense List: ", expenseList);
-    console.table("Input Income: ", inputIncome);
+//======================Fucntions=========================
 
-}
+
+//function logAll() { }
 
 export function setLocale(locale = dataState.locale, currency = dataState.currency) {
     dataState.currency = selectCurrency.value;
@@ -63,13 +85,10 @@ export function setLocale(locale = dataState.locale, currency = dataState.curren
         dataState.locale = "en-US";
     }
     
-    updateIncomeDisplay();
-    updateRemainingDisplay();    
-    updateExpenseListDisplay();
+    updateDisplay();
 }
 
-export function addEventListenerToButtons(buttons, eventType, callback, callbackArgs = null) {
-    buttons.addEventListener(eventType, function() {
-        callback(callbackArgs);
-    });
+function startApp () {
+    dataState.listToDisplay = dataState.expenseArray;
+    updateDisplay();
 }

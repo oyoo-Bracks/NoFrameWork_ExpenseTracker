@@ -12,6 +12,10 @@ export class Expense {
 }
 
 export function addExpense() {
+    if (dataState.income <= 0) {
+        alert("Please add income first before adding expenses.");
+        return;
+    }
     showExpenseForm();
 }
 
