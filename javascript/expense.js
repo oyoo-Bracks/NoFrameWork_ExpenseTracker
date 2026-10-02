@@ -24,6 +24,7 @@ export function addExpense(expenseObject) {
 export function clearExpenses() {
     console.log("Clear Expenses BTN clicked");
     dataState.expenseArray = [];
+    dataState.remaining = dataState.income;
     updateDisplay();
 
 }
