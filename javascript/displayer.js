@@ -33,7 +33,7 @@ export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) 
 
     //append the created list elements to the expenseList ul element
     for (const expense of expenseArray) {
-        expenseList.append(expenseListElemItemBuilder(expense));
+        expenseList.replaceChildren(expenseListElemItemBuilder(expense));
     }
 }
 

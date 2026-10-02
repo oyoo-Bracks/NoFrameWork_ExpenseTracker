@@ -2,6 +2,7 @@ import { addIncome ,clearIncome} from "./income.js";
 import { updateDisplay, cancelExpenseInput } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
+import { getFormData, removeForm } from "./formOperations.js";
 
 // =========================DOM Elements ==========================
 export const buttonAddIncome = document.querySelector('.button-add-income');
@@ -31,6 +32,13 @@ buttonAddIncome.addEventListener("click", function() {
     updateDisplay();
 });
 
+inputIncome.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        addIncome();
+        updateDisplay();
+    }
+});
+
 buttonAddExpense.addEventListener("click", function() {
     addExpense();
 });
@@ -49,6 +57,8 @@ selectCurrency.addEventListener("change", function() {
     setLocale();
 });
 
+
+//testing event delegation method
 subContainer.addEventListener("click", function(event) {
     const button = event.target.closest("button");
     if (!button) {
@@ -69,7 +79,29 @@ subContainer.addEventListener("click", function(event) {
     }
 });
 
+//adding event listener to form 
+subContainer.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const form = event.target.closest("form");
+    if (!form) {
+        return;
+    }  
+    if (form.classList.contains("expense-form")) {
+        const editingExpenseId = form.dataset.editingExpenseId;
+        const editingExpense = editingExpenseId ? dataState.expenseArray.find(expense => expense.id === Number(editingExpenseId)) : null;
 
+        if (editingExpense !== null) { 
+            getFormData(form, editingExpense);
+        }
+        else {
+            getFormData(form);
+        }
+        subContainer.replaceChildren(expenseList);
+        removeForm();
+        updateDisplay();
+    }
+});
+    
 //======================Fucntions=========================
 
 
@@ -83,6 +115,9 @@ export function setLocale(locale = dataState.locale, currency = dataState.curren
     }
     else if (selectCurrency.value === "USD") {
         dataState.locale = "en-US";
+    }
+    else {
+        console.log("Invalid currency selected");
     }
     
     updateDisplay();

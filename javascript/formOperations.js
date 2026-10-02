@@ -8,27 +8,24 @@ import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
 export function showExpenseForm(editingExpense = null) {
 
     console.log("editingExpense Exists: ", editingExpense !== null);
-    const form = buildExpenseForm(editingExpense);
+    let form;
+    if (editingExpense !== null) {
+        console.log("Editing existing expense form");
+        form = buildExpenseForm(editingExpense);
+    }
+
+    else {
+        console.log("Creating new expense form");
+        form = buildExpenseForm();
+    }
 
     //shows the form in the subContainer, replacing the expense list
     subContainer.replaceChildren(form);
-    
+
     //fpcus the amount input field when the form is displayed
     form.elements.amount.focus();
+    
 
-    //add event listener to the form submit event, to get the data from the form and add it to the expense array
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (editingExpense !== null) { 
-            getFormData(form, editingExpense);
-        }
-        else {
-            getFormData(form);
-        }
-        subContainer.replaceChildren(expenseList);
-        removeForm();
-        updateDisplay();
-    });
 }
 
 
@@ -44,17 +41,16 @@ export function getFormData(form, editingExpense = null) {
     const newExpense = new Expense(amount, category, description, date);
     
     if (editingExpense !== null) {
+        console.log("Updating existing expense object");
         updateExpenseData(editingExpense.id, newExpense);
-        form.reset();
     }
     else {
+        console.log("Adding new expense object");
         addExpenseData(newExpense)
     };
     form.reset();
     removeForm();
 }
-
-
 export function removeForm() {
     subContainer.replaceChildren(expenseList); 
 }
