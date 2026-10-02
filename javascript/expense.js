@@ -12,6 +12,11 @@ export class Expense {
 }
 
 export function addExpense() {
+    if (dataState.income <= 0) {
+        // gonna use a proper notification system later, but for now, just an alert will do
+        alert("Please add income first before adding expenses.");
+        return;
+    }
     showExpenseForm();
 }
 
@@ -29,8 +34,6 @@ export function clearExpenses() {
     console.log("Clear Expenses BTN clicked");
     dataState.expenseArray = [];
     dataState.remaining = dataState.income;
-    updateDisplay();
-
 }
 
 export function deleteExpense(expenseId) {
