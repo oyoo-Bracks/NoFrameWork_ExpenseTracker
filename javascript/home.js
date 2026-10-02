@@ -8,6 +8,8 @@ export const buttonAddIncome = document.querySelector('.button-add-income');
 export const buttonAddExpense = document.querySelector('.button-add-expenses');
 export const buttonClearExpenses = document.querySelector('.button-clear-expenses');
 export const buttonClearIncome = document.querySelector('.button-clear-income');
+export const buttonDeleteExpense = document.querySelectorAll('.list-item-delete-button');
+
 
 export const selectCurrency = document.querySelector('.currency-select');
 
@@ -18,7 +20,6 @@ export const expenseList = document.querySelector('.expense-list');
 export const inputIncome = document.querySelector('.input-income');
 
 export const subContainer = document.querySelector('.sub-container');
-
 
 logAll();
 updateExpenseListDisplay();
@@ -67,3 +68,8 @@ export function setLocale(locale = dataState.locale, currency = dataState.curren
     updateExpenseListDisplay();
 }
 
+export function addEventListenerToButtons(buttons, eventType, callback, callbackArgs = null) {
+    buttons.addEventListener(eventType, function() {
+        callback(callbackArgs);
+    });
+}

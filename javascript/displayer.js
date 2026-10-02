@@ -1,6 +1,6 @@
 import { dataState } from "./dataState.js";
-import {subContainer, expenseList, incomeDisplay,} from "./home.js";
-import { Expense ,addExpense} from "./expense.js";
+import {subContainer, expenseList, incomeDisplay, addEventListenerToButtons} from "./home.js";
+import { Expense ,addExpense, deleteExpense, editExpense} from "./expense.js";
 
 
 export function updateIncomeDisplay(value = dataState.income) {
@@ -19,9 +19,30 @@ export function elementBuilder(tag, className, textContent) {
     return element;
 }
 
+export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) {
+    removeForm();
+    if (expenseArray.length === 0) {
+        const emptyListItem = elementBuilder("span", "empty-list-item", "No Expenses yet");
+        expenseList.replaceChildren(emptyListItem);
+        return;
+    }
+    console.log("Displaying List");
+
+    expenseList.replaceChildren();
+
+    for(let expense of dataState.expenseArray) {
+        expenseList.append(expenseListElemItemBuilder(expense));
+    }
+}
+
+export function updateDisplay() {
+    updateIncomeDisplay();
+    updateRemainingDisplay();
+    updateExpenseListDisplay();
+}
+
 export function buildExpenseForm() {
     const form = elementBuilder('form', 'expense-form', '');
-    
     const expenseCategory = elementBuilder('input', 'expense-category', '');
     expenseCategory.id = "expense-category";
     expenseCategory.placeholder = "Category (Food, Transportation, Utilities)";
@@ -58,23 +79,28 @@ export function buildExpenseForm() {
     expenseDateInput.placeholder = "Will default to today if left blank";
     expenseDateInput.type = "date";
     expenseDateInput.name = "date";
+    const cancelButton = elementBuilder('button', 'cancel-expense-input', 'cancel');
+    cancelButton.type = "button";
+    cancelButton.addEventListener("click", cancelExpenseInput);
 
     const submitButton = elementBuilder('button', 'expense-submit-button', 'Save');
     submitButton.type = "submit";
-    form.append(expenseAmountInput, expenseCategory, categoryDatalist, expenseDescriptionInput, expenseDateInput, submitButton);
-
+    form.append(expenseAmountInput, expenseCategory, categoryDatalist, expenseDescriptionInput, expenseDateInput, submitButton, cancelButton);
+    
     return form;
 }
 
 export function showExpenseForm() {
     const form = buildExpenseForm();
     subContainer.replaceChildren(form);
+    form.elements.amount.focus();
     form.addEventListener("submit", (event) => {
         event.preventDefault();
+        console.log("formClicked");
         getFormData(form);
         subContainer.replaceChildren(expenseList);
+        removeForm();
         updateDisplay();
-        
     });
 
 }
@@ -89,35 +115,28 @@ function getFormData(form) {
     addExpense(newExpense);
     console.table("New Expense: ", newExpense);
     form.reset();
-       
-
 }
 
-export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) {
-    if (expenseArray.length === 0) {
-        const emptyListItem = elementBuilder("span", "empty-list-item", "No Expenses yet");
-        expenseList.replaceChildren(emptyListItem);
-        return;
-    }
-    console.log("Displaying List");
 
-    expenseList.replaceChildren();
-
-    for(let expense of dataState.expenseArray) {
-        expenseList.append(expenseListElemItemBuilder(expense));
-    }
-}
 
 function expenseListElemItemBuilder(expense) {
     const listElem = elementBuilder("li", "list-item", "");
+    listElem.id = expense.id;
     const listContainer = elementBuilder("div", "list-container", "");
     const categoryElem = elementBuilder("span", "list-item-category", expense.category);
     const descriptionElem = elementBuilder("span", "list-item-description", expense.description);
     const amountElem = elementBuilder("span", "list-item-amount", formatCurrency(expense.amount));
     const dateElem = elementBuilder("span", "list-item-date", expense.date.toLocaleString(dataState.locale, { dateStyle: 'short', timeStyle: 'short' }));
+    const editButton = elementBuilder("button", "list-item-edit-button", "Edit");
+    const deleteButton = elementBuilder("button", "list-item-delete-button", "Delete");
 
-    listContainer.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem);
+    addEventListenerToButtons(deleteButton, "click", deleteExpense, expense.id);
+    addEventListenerToButtons(editButton, "click", editExpense, expense.id);
+    
+    listContainer.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem, editButton, deleteButton);
     listElem.append(listContainer);
+     //addEventListenerToButtons(editButton, "click", editExpense);
+   
     console.table("listElem: ", listElem);
     return listElem;
 }
@@ -127,8 +146,12 @@ export function formatCurrency(amount) {
     return amountNum.toLocaleString(dataState.locale, { style: 'currency', currency: dataState.currency });
 }
 
-export function updateDisplay() {
-    updateIncomeDisplay();
-    updateRemainingDisplay();
-    updateExpenseListDisplay();
+function cancelExpenseInput() {
+    console.log("cancel clicked");
+    updateDisplay();
+}
+
+function removeForm() {
+    subContainer.replaceChildren(expenseList);
+    
 }

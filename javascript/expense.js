@@ -1,5 +1,5 @@
 import { dataState } from "./dataState.js";
-import {updateDisplay, updateRemainingDisplay } from "./displayer.js";
+import {updateDisplay} from "./displayer.js";
 
 
 export class Expense {
@@ -7,6 +7,7 @@ export class Expense {
         this.category = category;
         this.description = description;
         this.amount = Number(amount);
+        this.id = dataState.expenseArray.length + 1;
         this.date = Temporal.PlainDateTime.from(date);
     }
 }
@@ -26,5 +27,21 @@ export function clearExpenses() {
     dataState.expenseArray = [];
     dataState.remaining = dataState.income;
     updateDisplay();
+
+}
+
+export function deleteExpense(expenseId) {
+    console.log("Delete Expense BTN clicked on index: ", expenseId);
+    const expenseToDelete = dataState.expenseArray.find(expense => expense.id === expenseId);
+    if (expenseToDelete) {
+        dataState.expenseArray = dataState.expenseArray.filter(expense => expense.id !== expenseId);
+        dataState.remaining += expenseToDelete.amount;
+        updateDisplay();
+    }
+}
+
+export function editExpense(expenseId) {
+    console.log("Edit Expense BTN clicked on index: ", expenseId); 
+
 
 }
