@@ -1,6 +1,6 @@
 import { addIncome ,clearIncome} from "./income.js";
-import { showExpenseForm, updateExpenseListDisplay, updateIncomeDisplay, updateRemainingDisplay } from "./displayer.js";
-import { clearExpenses } from "./expense.js";
+import { updateExpenseListDisplay, updateIncomeDisplay, updateRemainingDisplay } from "./displayer.js";
+import { clearExpenses, addExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
 
 // capturing dom elements
@@ -21,14 +21,14 @@ export const inputIncome = document.querySelector('.input-income');
 
 export const subContainer = document.querySelector('.sub-container');
 
-logAll();
+//logAll();
 updateExpenseListDisplay();
 updateRemainingDisplay();
 updateIncomeDisplay();
 
 buttonAddIncome.addEventListener("click", addIncome);
 
-buttonAddExpense.addEventListener("click", showExpenseForm);
+buttonAddExpense.addEventListener("click", addExpense);
 
 buttonClearExpenses.addEventListener("click", clearExpenses);
 
