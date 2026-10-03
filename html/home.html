@@ -30,8 +30,22 @@
 
         <button class="button-clear-expenses">Clear Expenses</button>
         
+        <select name="sort" class="sort-select">
+            <option value="date">Sort by Date</option>
+            <option value="amount">Sort by Amount</option>
+        </select>
+        <select name="sort-order" class="order-select">
+            <option value="descending">Descending</option>
+            <option value="ascending">Ascending</option>
+            
+        </select>
+
+        <select name="filter" class="filter-select">
+            <option value="all">All</option>
+        </select>
+
         <h5>My Expenses:</h5>
-        
+
         <div class="sub-container">
             <ul class="expense-list">
             </ul>
