@@ -5,51 +5,76 @@
     <title>Expense Tracker</title>
     <script type="module" src="../javascript/home.js" defer> </script>
 </head>
-<body>
+<body class="app-body">
     <div class="main-container">
-        <h1>Expense Tracker</h1>
+        <header class="app-header">
+            <h1 class="app-title">Expense Tracker</h1>
+        </header>
 
-        <span class="income-label">Income:</span>
-        <span class="income-display"></span><br>
-        <span class="remaining-label">Remaining:</span>
-        <span class="remaining-display">Remaining: $0.00</span><br><br>
+        <section class="summary-section">
+            <div class="summary-item income-summary">
+                <span class="income-label">Income:</span>
+                <span class="income-display"></span>
+            </div>
+            <div class="summary-item remaining-summary">
+                <span class="remaining-label">Remaining:</span>
+                <span class="remaining-display">Remaining: $0.00</span>
+            </div>
+        </section>
 
-        <select name="currency" class="currency-select">
-            <option value="PHP">PHP</option>
-            <option value="USD">USD</option>
-        </select>
+        <section class="income-section">
+            <div class="income-controls">
+                <label class="currency-control">
+                    <span class="currency-label">Currency:</span>
+                    <select name="currency" class="currency-select">
+                        <option class="currency-option" value="PHP">PHP</option>
+                        <option class="currency-option" value="USD">USD</option>
+                    </select>
+                </label>
 
-        <input name="input-income" data-currency="USD" min="0" step="50" type="number" class="input-income" placeholder="Enter income amount">
-        
-        <button class="button-add-income">Add Income</button>
-        <button class="button-clear-income">Clear Income</button><br><br>
-    
-        
+                <input name="input-income" data-currency="USD" min="0" step="50" type="number" class="input-income" placeholder="Enter income amount">
+                <button class="button-add-income">Add Income</button>
+                <button class="button-clear-income">Clear Income</button>
+            </div>
+        </section>
 
-        <button class="button-add-expenses">Add Expense</button>
+        <section class="expense-controls-section">
+            <div class="expense-actions">
+                <button class="button-add-expenses">Add Expense</button>
+                <button class="button-clear-expenses">Clear Expenses</button>
+            </div>
 
-        <button class="button-clear-expenses">Clear Expenses</button>
-        
-        <select name="sort" class="sort-select">
-            <option value="date">Sort by Date</option>
-            <option value="amount">Sort by Amount</option>
-        </select>
-        <select name="sort-order" class="order-select">
-            <option value="descending">Descending</option>
-            <option value="ascending">Ascending</option>
-            
-        </select>
+            <div class="expense-filters">
+                <label class="sort-method-control">
+                    <span class="sort-method-label">Sort by:</span>
+                    <select name="sort" class="sort-select">
+                        <option class="sort-method-option" value="date">Sort by Date</option>
+                        <option class="sort-method-option" value="amount">Sort by Amount</option>
+                    </select>
+                </label>
+                <label class="sort-order-control">
+                    <span class="sort-order-label">Order:</span>
+                    <select name="sort-order" class="order-select">
+                        <option class="sort-order-option" value="descending">Descending</option>
+                        <option class="sort-order-option" value="ascending">Ascending</option>
+                    </select>
+                </label>
+                <label class="filter-control">
+                    <span class="filter-label">Category:</span>
+                    <select name="filter" class="filter-select">
+                        <option class="filter-option" value="all">All</option>
+                    </select>
+                </label>
+            </div>
+        </section>
 
-        <select name="filter" class="filter-select">
-            <option value="all">All</option>
-        </select>
+        <section class="expenses-section">
+            <h2 class="expense-list-title">My Expenses</h2>
 
-        <h5>My Expenses:</h5>
-
-        <div class="sub-container">
-            <ul class="expense-list">
-            </ul>
-        </div>
+            <div class="sub-container">
+                <ul class="expense-list"></ul>
+            </div>
+        </section>
     </div>
 
    
