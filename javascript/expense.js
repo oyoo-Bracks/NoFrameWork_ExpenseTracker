@@ -3,12 +3,16 @@ import {updateDisplay} from "./displayer.js";
 import {showExpenseForm} from "./formOperations.js";
 export class Expense {
     constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO()) {
-        this.category = String(category);
-        this.description = String(description);
+        this.category = capitalizeFirstLetter(String(category));
+        this.description = capitalizeFirstLetter(String(description));
         this.amount = Number(amount);
         this.id = Number(dataState.expenseIdCounter++);
         this.date = Temporal.PlainDateTime.from(date);
     }
+}
+
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
 export function addExpense() {

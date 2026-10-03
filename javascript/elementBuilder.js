@@ -9,7 +9,7 @@ export function buildExpenseForm(editingExpense = null) {
     const form = elementBuilder('form', 'expense-form', '');
     const expenseCategory = elementBuilder('input', 'expense-category', '');
     expenseCategory.id = "expense-category";
-    expenseCategory.placeholder = "Category (Food, Transportation, Utilities)";
+    expenseCategory.placeholder = "ex: (Food, Transportation, Utilities)";
     expenseCategory.name = "category";
     expenseCategory.setAttribute("list", "category-datalist");
 
