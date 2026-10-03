@@ -3,10 +3,10 @@ import {updateDisplay} from "./displayer.js";
 import {showExpenseForm} from "./formOperations.js";
 export class Expense {
     constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO()) {
-        this.category = category;
-        this.description = description;
+        this.category = String(category);
+        this.description = String(description);
         this.amount = Number(amount);
-        this.id = dataState.expenseArray.length + 1;
+        this.id = Number(dataState.expenseIdCounter++);
         this.date = Temporal.PlainDateTime.from(date);
     }
 }
@@ -27,13 +27,11 @@ export function addExpenseData(expenseObject) {
         return;
     }
     dataState.expenseArray.push(expenseObject);
-    dataState.remaining -= expenseObject.amount;
 }
 
 export function clearExpenses() {
     console.log("Clear Expenses BTN clicked");
     dataState.expenseArray = [];
-    dataState.remaining = dataState.income;
 }
 
 export function deleteExpense(expenseId) {
@@ -41,14 +39,15 @@ export function deleteExpense(expenseId) {
     const expenseToDelete = dataState.expenseArray.find(expense => expense.id === expenseId);
     if (expenseToDelete) {
         dataState.expenseArray = dataState.expenseArray.filter(expense => expense.id !== expenseId);
-        dataState.remaining += expenseToDelete.amount;
         updateDisplay();
     }
 }
 
 export function editExpense(expenseId) {
-    console.log("Edit Expense BTN clicked on index: ", expenseId); 
+    console.log("editExpense called for expenseId: ", expenseId);
+    console.log("Edit Expense BTN clicked for expenseId: ", expenseId); 
     const expenseToEdit = dataState.expenseArray.find(expense => expense.id === expenseId);
+    console.table("expenseToEdit: ", expenseToEdit);
     showExpenseForm(expenseToEdit);
 }
 

@@ -6,12 +6,14 @@ import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
 
 //shows the form for adding or editing an expense object
 export function showExpenseForm(editingExpense = null) {
+    console.log("showExpenseForm called");
 
     console.log("editingExpense Exists: ", editingExpense !== null);
     let form;
     if (editingExpense !== null) {
-        console.log("Editing existing expense form");
+        console.table("Editing existing expense via form", editingExpense);
         form = buildExpenseForm(editingExpense);
+        form.dataset.editingExpenseId = String(editingExpense.id);
     }
 
     else {
@@ -24,8 +26,6 @@ export function showExpenseForm(editingExpense = null) {
 
     //fpcus the amount input field when the form is displayed
     form.elements.amount.focus();
-    
-
 }
 
 
@@ -41,11 +41,10 @@ export function getFormData(form, editingExpense = null) {
     const newExpense = new Expense(amount, category, description, date);
     
     if (editingExpense !== null) {
-        console.log("Updating existing expense object");
         updateExpenseData(editingExpense.id, newExpense);
     }
     else {
-        console.log("Adding new expense object");
+
         addExpenseData(newExpense)
     };
     form.reset();

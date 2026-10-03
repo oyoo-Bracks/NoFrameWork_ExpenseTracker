@@ -8,7 +8,7 @@ export function updateDisplay() {
     updateIncomeDisplay();
     updateRemainingDisplay();
     updateExpenseListDisplay();
-    showDataStateArray();
+    showDataStateObject();
 }
 
 export function updateIncomeDisplay(value = dataState.income) {
@@ -33,7 +33,7 @@ export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) 
 
     //append the created list elements to the expenseList ul element
     for (const expense of expenseArray) {
-        expenseList.replaceChildren(expenseListElemItemBuilder(expense));
+        expenseList.append(expenseListElemItemBuilder(expense));
     }
 }
 
@@ -47,6 +47,6 @@ export function cancelExpenseInput() {
     removeForm();
 }
 
-export function showDataStateArray() {
-    console.table("dataState.expenseArray: ", dataState.expenseArray);
+export function showDataStateObject() {
+    console.table("dataState: ", dataState);
 }

@@ -1,8 +1,12 @@
 export const dataState = {
     income : 0,
     expenseArray : [],
-    remaining : 0,
     listToDisplay : [],
     locale : "en-PH",
-    currency : "PHP"
+    currency : "PHP",
+    expenseIdCounter : 0,
+    get remaining() {
+        return this.income - this.expenseArray.reduce((total, expense) => total + Number(expense.amount), 0);
+    }
+
 };
