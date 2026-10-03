@@ -3,10 +3,10 @@ import {updateDisplay} from "./displayer.js";
 import {showExpenseForm} from "./formOperations.js";
 export class Expense {
     constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO()) {
-        this.category = category;
-        this.description = description;
+        this.category = String(category);
+        this.description = String(description);
         this.amount = Number(amount);
-        this.id = dataState.expenseArray.length + 1;
+        this.id = Number(dataState.expenseIdCounter++);
         this.date = Temporal.PlainDateTime.from(date);
     }
 }
@@ -47,8 +47,10 @@ export function deleteExpense(expenseId) {
 }
 
 export function editExpense(expenseId) {
-    console.log("Edit Expense BTN clicked on index: ", expenseId); 
+    console.log("editExpense called for expenseId: ", expenseId);
+    console.log("Edit Expense BTN clicked for expenseId: ", expenseId); 
     const expenseToEdit = dataState.expenseArray.find(expense => expense.id === expenseId);
+    console.table("expenseToEdit: ", expenseToEdit);
     showExpenseForm(expenseToEdit);
 }
 

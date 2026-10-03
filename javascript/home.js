@@ -41,6 +41,7 @@ inputIncome.addEventListener("keypress", function(event) {
 
 buttonAddExpense.addEventListener("click", function() {
     addExpense();
+
 });
 
 buttonClearExpenses.addEventListener("click", function() {
@@ -55,6 +56,7 @@ buttonClearIncome.addEventListener("click", function() {
 
 selectCurrency.addEventListener("change", function() {
     setLocale();
+    updateDisplay();
 });
 
 
@@ -71,6 +73,7 @@ subContainer.addEventListener("click", function(event) {
     }
     if (button.classList.contains("list-item-edit-button")) {
         const expenseId = button.closest("li").id;
+        console.log("Edit button clicked for expenseId: ", expenseId);
         editExpense(Number(expenseId));
     }
     if (button.classList.contains("cancel-expense-input")) {
@@ -88,16 +91,11 @@ subContainer.addEventListener("submit", function(event) {
     }  
     if (form.classList.contains("expense-form")) {
         const editingExpenseId = form.dataset.editingExpenseId;
-        const editingExpense = editingExpenseId ? dataState.expenseArray.find(expense => expense.id === Number(editingExpenseId)) : null;
-
-        if (editingExpense !== null) { 
-            getFormData(form, editingExpense);
-        }
-        else {
-            getFormData(form);
-        }
+        const editingExpense = editingExpenseId
+            ? dataState.expenseArray.find(expense => expense.id === Number(editingExpenseId))
+            : null;
+        getFormData(form, editingExpense);
         subContainer.replaceChildren(expenseList);
-        removeForm();
         updateDisplay();
     }
 });

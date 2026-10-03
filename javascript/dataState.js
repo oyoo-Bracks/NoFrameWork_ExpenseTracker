@@ -4,5 +4,6 @@ export const dataState = {
     remaining : 0,
     listToDisplay : [],
     locale : "en-PH",
-    currency : "PHP"
+    currency : "PHP",
+    expenseIdCounter : 0
 };
