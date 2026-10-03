@@ -27,13 +27,11 @@ export function addExpenseData(expenseObject) {
         return;
     }
     dataState.expenseArray.push(expenseObject);
-    dataState.remaining -= expenseObject.amount;
 }
 
 export function clearExpenses() {
     console.log("Clear Expenses BTN clicked");
     dataState.expenseArray = [];
-    dataState.remaining = dataState.income;
 }
 
 export function deleteExpense(expenseId) {
@@ -41,7 +39,6 @@ export function deleteExpense(expenseId) {
     const expenseToDelete = dataState.expenseArray.find(expense => expense.id === expenseId);
     if (expenseToDelete) {
         dataState.expenseArray = dataState.expenseArray.filter(expense => expense.id !== expenseId);
-        dataState.remaining += expenseToDelete.amount;
         updateDisplay();
     }
 }

@@ -13,6 +13,7 @@ export function showExpenseForm(editingExpense = null) {
     if (editingExpense !== null) {
         console.table("Editing existing expense via form", editingExpense);
         form = buildExpenseForm(editingExpense);
+        form.dataset.editingExpenseId = String(editingExpense.id);
     }
 
     else {
@@ -21,9 +22,6 @@ export function showExpenseForm(editingExpense = null) {
     }
 
     //shows the form in the subContainer, replacing the expense list
-    if (editingExpense !== null) {
-        form.dataset.editingExpenseId = String(editingExpense.id);
-    }
     subContainer.replaceChildren(form);
 
     //fpcus the amount input field when the form is displayed
