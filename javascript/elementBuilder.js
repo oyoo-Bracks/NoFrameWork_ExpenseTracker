@@ -1,5 +1,6 @@
 
 import { dataState } from "./dataState.js";
+import {selectSortMethodButton, selectSortOrderButton, selectFilterButton} from "./home.js";
 
 //creates the form element for adding and editing an expense object
 export function buildExpenseForm(editingExpense = null) {
@@ -93,4 +94,49 @@ export function formatCurrency(amount) {
         style: 'currency',
         currency: dataState.currency
     });
+}
+
+export function buildFilterOptions() {
+    const selectedFilter = dataState.filteringMethod || selectFilterButton.value || "all";
+    const uniqueCategories = [...new Set(
+        dataState.expenseArray.map(expense => expense.category)
+    )];
+
+    const allOption = elementBuilder("option", "filter-option", "All");
+    allOption.value = "all";
+
+    const categoryOptions = uniqueCategories.map(category => {
+        const option = elementBuilder("option", "filter-option", category);
+        option.value = category;
+        return option;
+    });
+
+    selectFilterButton.replaceChildren(allOption, ...categoryOptions);
+    dataState.filteringMethod = uniqueCategories.includes(selectedFilter)
+        ? selectedFilter
+        : "all";
+    selectFilterButton.value = dataState.filteringMethod;
+}
+
+export function buildSortOrderOptions() {
+    const selectedOrder = dataState.sortingOrder || selectSortOrderButton.value || "descending";
+    const orderLabels = dataState.sortingMethod === "amount"
+        ? {
+            descending: "Most Expensive",
+            ascending: "Least Expensive"
+        }
+        : {
+            descending: "Newest to Oldest",
+            ascending: "Oldest to Newest"
+        };
+
+    const orderOptions = ["descending", "ascending"].map(order => {
+        const option = elementBuilder("option", "sort-order-option", orderLabels[order]);
+        option.value = order;
+        return option;
+    });
+
+    selectSortOrderButton.replaceChildren(...orderOptions);
+    dataState.sortingOrder = selectedOrder;
+    selectSortOrderButton.value = selectedOrder;
 }

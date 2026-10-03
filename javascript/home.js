@@ -3,6 +3,7 @@ import { updateDisplay, cancelExpenseInput } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
 import { getFormData, removeForm } from "./formOperations.js";
+import { initialExpenseArray, initialIncome } from "./initialData.js";
 
 // =========================DOM Elements ==========================
 export const buttonAddIncome = document.querySelector('.button-add-income');
@@ -10,6 +11,9 @@ export const buttonAddExpense = document.querySelector('.button-add-expenses');
 export const buttonClearExpenses = document.querySelector('.button-clear-expenses');
 export const buttonClearIncome = document.querySelector('.button-clear-income');
 export const buttonDeleteExpense = document.querySelectorAll('.list-item-delete-button');
+export const selectSortMethodButton = document.querySelector('.sort-select');
+export const selectSortOrderButton = document.querySelector('.order-select');
+export const selectFilterButton = document.querySelector('.filter-select');
 
 
 export const selectCurrency = document.querySelector('.currency-select');
@@ -56,6 +60,21 @@ buttonClearIncome.addEventListener("click", function() {
 
 selectCurrency.addEventListener("change", function() {
     setLocale();
+    updateDisplay();
+});
+
+selectSortMethodButton.addEventListener("change", function() {
+    dataState.sortingMethod = selectSortMethodButton.value;
+    updateDisplay();
+});
+
+selectSortOrderButton.addEventListener("change", function() {
+    dataState.sortingOrder = selectSortOrderButton.value;
+    updateDisplay();
+});
+
+selectFilterButton.addEventListener("change", function() {
+    dataState.filteringMethod = selectFilterButton.value;
     updateDisplay();
 });
 
@@ -117,11 +136,23 @@ export function setLocale(locale = dataState.locale, currency = dataState.curren
     else {
         console.log("Invalid currency selected");
     }
-    
     updateDisplay();
 }
 
 function startApp () {
+    useInitialData();
     dataState.listToDisplay = dataState.expenseArray;
+    dataState.sortingMethod = selectSortMethodButton.value;
+    dataState.sortingOrder = selectSortOrderButton.value;
+    dataState.filteringMethod = selectFilterButton.value;
+    console.table("selectFilterButton.value: ", selectFilterButton.value);
+    console.table("dataState.sortingOrder: ", dataState.sortingOrder);
+    console.table("dataState.filteringMethod: ", dataState.filteringMethod);
     updateDisplay();
+    
+}
+
+function useInitialData() {
+    dataState.expenseArray = initialExpenseArray;
+    dataState.income = initialIncome;
 }

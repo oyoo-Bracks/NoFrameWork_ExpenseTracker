@@ -1,10 +1,18 @@
 import { dataState } from "./dataState.js";
 import { expenseList, incomeDisplay} from "./home.js";
 import { removeForm } from "./formOperations.js";
-import { elementBuilder, expenseListElemItemBuilder } from "./elementBuilder.js";
+import {
+    elementBuilder,
+    expenseListElemItemBuilder,
+    buildFilterOptions,
+    buildSortOrderOptions
+} from "./elementBuilder.js";
+import { sortExpenses, filterExpenses } from "./sorting-filtering.js";
 
 //==========================Display Functions ==========================
 export function updateDisplay() {
+    buildSortOrderOptions();
+    buildFilterOptions();
     updateIncomeDisplay();
     updateRemainingDisplay();
     updateExpenseListDisplay();
@@ -20,9 +28,12 @@ export function updateRemainingDisplay(value = dataState.remaining) {
     remainingDisplay.textContent = formatCurrency(value);
 }
 
-export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) {
+export function updateExpenseListDisplay() {
     removeForm();
-    if (expenseArray.length === 0) {
+    dataState.listToDisplay = dataState.expenseArray;
+    sortExpenses();
+    filterExpenses();
+    if (dataState.listToDisplay.length === 0) {
         const emptyListItem = elementBuilder("span", "empty-list-item", "No Expenses yet");
         expenseList.replaceChildren(emptyListItem);
         return;
@@ -32,7 +43,7 @@ export function updateExpenseListDisplay(expenseArray = dataState.expenseArray) 
     expenseList.replaceChildren();
 
     //append the created list elements to the expenseList ul element
-    for (const expense of expenseArray) {
+    for (const expense of dataState.listToDisplay) {
         expenseList.append(expenseListElemItemBuilder(expense));
     }
 }
