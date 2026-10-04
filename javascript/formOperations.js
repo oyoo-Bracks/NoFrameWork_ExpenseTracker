@@ -1,7 +1,7 @@
 import { dataState } from "./dataState.js";
 import { updateDisplay, cancelExpenseInput } from "./displayer.js";
 import { elementBuilder, buildExpenseForm } from "./elementBuilder.js";
-import {subContainer, expenseList} from "./home.js";
+import { expenseDialog } from "./home.js";
 import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
 
 //shows the form for adding or editing an expense object
@@ -21,8 +21,8 @@ export function showExpenseForm(editingExpense = null) {
         form = buildExpenseForm();
     }
 
-    //shows the form in the subContainer, replacing the expense list
-    subContainer.replaceChildren(form);
+    expenseDialog.replaceChildren(form);
+    expenseDialog.showModal();
 
     //fpcus the amount input field when the form is displayed
     form.elements.amount.focus();
@@ -51,5 +51,8 @@ export function getFormData(form, editingExpense = null) {
     removeForm();
 }
 export function removeForm() {
-    subContainer.replaceChildren(expenseList); 
+    if (expenseDialog.open) {
+        expenseDialog.close();
+    }
+    expenseDialog.replaceChildren();
 }

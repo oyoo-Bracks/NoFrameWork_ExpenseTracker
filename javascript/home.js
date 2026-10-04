@@ -19,6 +19,7 @@ export const selectFilterButton = document.querySelector('.filter-select');
 export const dialogAddBudget = document.querySelector('.budget-dialog');
 export const buttonSaveBudget = document.querySelector('.save-budget-button');
 export const buttonCancelBudget = document.querySelector('.cancel-budget-button');
+export const expenseDialog = document.querySelector('.expense-dialog');
 
 
 
@@ -70,7 +71,6 @@ inputBudgetName.addEventListener("keypress", function(event) {
 
 buttonAddExpense.addEventListener("click", function() {
     addExpense();
-
 });
 
 buttonClearExpenses.addEventListener("click", function() {
@@ -120,14 +120,18 @@ subContainer.addEventListener("click", function(event) {
         console.log("Edit button clicked for expenseId: ", expenseId);
         editExpense(Number(expenseId));
     }
-    if (button.classList.contains("cancel-expense-input")) {
+});
+
+expenseDialog.addEventListener("click", function(event) {
+    const button = event.target.closest("button");
+    if (button?.classList.contains("cancel-expense-input")) {
         cancelExpenseInput();
         updateDisplay();
     }
 });
 
-//adding event listener to form 
-subContainer.addEventListener("submit", function(event) {
+// Handle forms created dynamically inside the expense dialog.
+expenseDialog.addEventListener("submit", function(event) {
     event.preventDefault();
     const form = event.target.closest("form");
     if (!form) {
@@ -139,7 +143,6 @@ subContainer.addEventListener("submit", function(event) {
             ? dataState.expenseArray.find(expense => expense.id === Number(editingExpenseId))
             : null;
         getFormData(form, editingExpense);
-        subContainer.replaceChildren(expenseList);
         updateDisplay();
     }
 });
