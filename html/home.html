@@ -13,9 +13,9 @@
         </header>
 
         <section class="summary-section">
-            <div class="summary-item income-summary">
-                <span class="income-label">Income:</span>
-                <span class="income-display"></span>
+            <div class="summary-item budget-summary">
+                <span class="budget-label">Total Budget:</span>
+                <span class="budget-display"></span>
             </div>
             <div class="summary-item remaining-summary">
                 <span class="remaining-label">Remaining:</span>
@@ -23,8 +23,8 @@
             </div>
         </section>
 
-        <section class="income-section">
-            <div class="income-controls">
+        <section class="budget-section">
+            <div class="budget-controls">
                 <label class="currency-control">
                     <span class="currency-label">Currency:</span>
                     <select name="currency" class="currency-select">
@@ -33,10 +33,16 @@
                     </select>
                 </label>
 
-                <input name="input-income" data-currency="USD" min="0" step="50" type="number" class="input-income" placeholder="Enter income amount">
-                <button class="button-add-income">Add Income</button>
-                <button class="button-clear-income">Clear Income</button>
+                <input name="input-budget-name" type="text" class="input-budget-name" placeholder="Budget name">
+                <input name="input-budget" data-currency="USD" min="0" step="50" type="number" class="input-budget" placeholder="Enter budget amount">
+                <button class="button-add-budget">Add Budget</button>
+                <button class="button-clear-budget">Clear Budget</button>
             </div>
+        </section>
+
+        <section class="budgets-section">
+            <h2 class="budget-list-title">My Budgets</h2>
+            <ul class="budget-list"></ul>
         </section>
 
         <section class="expense-controls-section">

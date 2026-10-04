@@ -16,9 +16,9 @@ function capitalizeFirstLetter(string) {
 }
 
 export function addExpense() {
-    if (dataState.income <= 0) {
+    if (dataState.budget <= 0) {
         // gonna use a proper notification system later, but for now, just an alert will do
-        alert("Please add income first before adding expenses.");
+        alert("Please add a budget first before adding expenses.");
         return;
     }
     showExpenseForm();

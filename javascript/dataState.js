@@ -1,5 +1,7 @@
 export const dataState = {
-    income : 0,
+    budget : 0,
+    budgetArray : [],
+    budgetIdCounter : 0,
     expenseArray : [],
     listToDisplay : [],
     locale : "en-PH",
@@ -9,6 +11,6 @@ export const dataState = {
     sortingOrder : "",
     filteringMethod : "",
     get remaining() {
-        return this.income - this.expenseArray.reduce((total, expense) => total + Number(expense.amount), 0);
+        return this.budget - this.expenseArray.reduce((total, expense) => total + Number(expense.amount), 0);
     }
 };

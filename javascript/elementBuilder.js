@@ -81,6 +81,20 @@ export function expenseListElemItemBuilder(expenseObject) {
     return listElem;
 }
 
+export function budgetListElemItemBuilder(budgetObject) {
+    const listElem = elementBuilder("li", "budget-list-item", "");
+    const nameElem = elementBuilder("span", "budget-list-item-name", budgetObject.name);
+    const amountElem = elementBuilder("span", "budget-list-item-amount", formatCurrency(budgetObject.amount));
+    const dateElem = elementBuilder(
+        "span",
+        "budget-list-item-date",
+        budgetObject.date.toLocaleString(dataState.locale, { dateStyle: "short", timeStyle: "short" })
+    );
+
+    listElem.replaceChildren(nameElem, amountElem, dateElem);
+    return listElem;
+}
+
 export function elementBuilder(tag, className, textContent) {
     const element = document.createElement(tag);
     element.className = className;

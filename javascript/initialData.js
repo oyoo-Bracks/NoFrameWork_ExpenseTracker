@@ -1,5 +1,7 @@
 import { Expense } from "./expense.js";
+import { Budget } from "./budget.js";
 export const initialExpenseArray = [];
+export const initialBudgetArray = [];
 
 const expense1 = new Expense(45, "food","Bought groceries", Temporal.PlainDateTime.from("2023-06-01T08:00:00"));
 const expense2 = new Expense(50, "transportation","Gas", Temporal.PlainDateTime.from("2023-06-01T10:00:00"));
@@ -11,5 +13,5 @@ const expense5 = new Expense(30, "transportation","Bus Pass", Temporal.PlainDate
 initialExpenseArray.push(expense1, expense2, expense3, expense4, expense5);
 
 
-export const initialIncome = 1000;
-
+const initialBudget = new Budget("Starting Budget", 1000);
+initialBudgetArray.push(initialBudget);
