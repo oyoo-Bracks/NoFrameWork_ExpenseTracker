@@ -5,6 +5,13 @@
     outline: 1px dotted red;
 }
 
+body.app-body {
+    background-color: var(--body-background-color);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
 .main-container {
     display: flex;
     flex-direction: column;

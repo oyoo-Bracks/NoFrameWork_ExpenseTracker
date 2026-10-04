@@ -15,7 +15,7 @@
     background:var(--modal-backdrop-color);
 }
 
-.budget-dialog-form {
+.budget-form, .expense-form {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
