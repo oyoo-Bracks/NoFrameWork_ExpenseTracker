@@ -10,7 +10,7 @@ export function expenseListElemItemBuilder(expenseObject) {
     const categoryElem = elementBuilder("span", "list-item-category", expenseObject.category);
     const descriptionElem = elementBuilder("span", "list-item-description", expenseObject.description);
     const amountElem = elementBuilder("span", "list-item-amount", formatCurrency(expenseObject.amount));
-    const dateElem = elementBuilder("span", "list-item-date", expenseObject.date.toLocaleString(dataState.locale, { dateStyle: 'short', timeStyle: 'short' }));
+    const dateElem = elementBuilder("span", "list-item-date", expenseObject.date.toLocaleString(dataState.locale, { dateStyle: "medium" }));
 
     const divForListItems = elementBuilder("div", "list-item-container-div", "");
     divForListItems.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem);
@@ -35,7 +35,7 @@ export function budgetListElemItemBuilder(budgetObject) {
     const dateElem = elementBuilder(
         "span",
         "budget-list-item-date",
-        budgetObject.date.toLocaleString(dataState.locale, { dateStyle: "short", timeStyle: "short" })
+        budgetObject.date.toLocaleString(dataState.locale, { dateStyle: "medium" })
     );
 
     listElem.replaceChildren(nameElem, amountElem, dateElem);
