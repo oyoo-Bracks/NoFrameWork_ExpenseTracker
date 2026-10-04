@@ -110,7 +110,54 @@
             </form>
         </dialog>
 
-        <dialog class="expense-dialog"></dialog>
+        <dialog class="expense-dialog">
+            <form class="expense-form">
+                <label for="expense-amount">Amount</label>
+                <input
+                    id="expense-amount"
+                    class="expense-amount-input"
+                    name="amount"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Expense Amount"
+                    required
+                >
+
+                <label for="expense-category">Category</label>
+                <input
+                    id="expense-category"
+                    class="expense-category"
+                    name="category"
+                    list="category-datalist"
+                    placeholder="Food, Transportation, Utilities"
+                >
+                <datalist id="category-datalist">
+                    <option value="Food"></option>
+                    <option value="Transportation"></option>
+                    <option value="Utilities"></option>
+                </datalist>
+
+                <label for="expense-description">Description</label>
+                <input
+                    id="expense-description"
+                    class="expense-description-input"
+                    name="description"
+                    placeholder="Expense Description"
+                >
+
+                <label for="expense-date">Date</label>
+                <input
+                    id="expense-date"
+                    class="expense-date-input"
+                    name="date"
+                    type="date"
+                >
+
+                <button type="button" class="cancel-expense-input">Cancel</button>
+                <button type="submit" class="expense-submit-button">Save</button>
+            </form>
+        </dialog>
 
    
 </body>
