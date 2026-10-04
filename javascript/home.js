@@ -3,7 +3,7 @@ import { updateDisplay, cancelExpenseInput } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
 import { getFormData, removeForm } from "./formOperations.js";
-import { initialExpenseArray, initialBudget } from "./initialData.js";
+import { initialExpenseArray, initialBudgetArray } from "./initialData.js";
 
 // =========================DOM Elements ==========================
 export const buttonAddBudget = document.querySelector('.button-add-budget');
@@ -163,5 +163,9 @@ function startApp () {
 
 function useInitialData() {
     dataState.expenseArray = initialExpenseArray;
-    dataState.budget = initialBudget;
+    dataState.budgetArray = initialBudgetArray;
+    dataState.budget = initialBudgetArray.reduce(
+        (total, budget) => total + Number(budget.amount),
+        0
+    );
 }

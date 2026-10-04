@@ -1,21 +1,350 @@
+:root {
+    color: #4e514d;
+    background: #f4f0ea;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    --surface: #fffdf9;
+    --surface-muted: #f8f5ef;
+    --border: #e4ddd2;
+    --text-muted: #85877f;
+    --sage: #b8c8b4;
+    --sage-dark: #687c68;
+    --blue: #becbd2;
+    --peach: #e8c8b6;
+    --shadow: 0 10px 30px rgba(96, 88, 76, 0.08);
+}
+
 * {
-    padding: 0;
-    margin: 0;
     box-sizing: border-box;
-    outline: 1px dotted red;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background:
+        radial-gradient(circle at top left, rgba(232, 200, 182, 0.25), transparent 34rem),
+        #f4f0ea;
+}
+
+button,
+input,
+select {
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.7rem 1rem;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+button:hover {
+    box-shadow: 0 5px 14px rgba(96, 88, 76, 0.14);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+input,
+select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.8rem;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--sage-dark);
+    outline: 3px solid rgba(184, 200, 180, 0.35);
 }
 
 .main-container {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;
-    height: 100vh;
-    padding: 1rem;
-    gap: 1rem;
+    gap: 1.25rem;
+    margin: 0 auto;
+    max-width: 58rem;
+    min-height: 100vh;
+    padding: 2.5rem 1.25rem 4rem;
 }
 
-li.list-item {
+.app-header {
+    text-align: center;
+}
+
+.app-title {
+    color: #454a45;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 0.03em;
+    margin: 0;
+}
+
+.summary-section {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.summary-item,
+.budget-section,
+.budgets-section,
+.expense-controls-section,
+.expenses-section {
+    background: rgba(255, 253, 249, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.budget-summary {
+    background: #edf2ea;
+}
+
+.remaining-summary {
+    background: #edf1f3;
+}
+
+.budget-label,
+.remaining-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.budget-display,
+.remaining-display {
+    color: #465246;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+}
+
+.budget-section,
+.expense-controls-section {
+    padding: 1.25rem;
+}
+
+.budget-controls,
+.expense-actions,
+.expense-filters {
+    align-items: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.currency-control,
+.sort-method-control,
+.sort-order-control,
+.filter-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.currency-label,
+.sort-method-label,
+.sort-order-label,
+.filter-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.input-budget-name,
+.input-budget {
+    flex: 1 1 10rem;
+}
+
+.button-add-budget,
+.button-add-expenses,
+.expense-submit-button {
+    background: var(--sage);
+    color: #394b3b;
+}
+
+.button-clear-budget,
+.button-clear-expenses,
+.cancel-expense-input {
+    background: #eadfd5;
+    color: #715f54;
+}
+
+.budgets-section,
+.expenses-section {
+    overflow: hidden;
+}
+
+.budget-list-title,
+.expense-list-title {
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
+    color: #62675f;
+    font-size: 1.1rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+}
+
+.budget-list,
+.expense-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
     list-style: none;
+    margin: 0;
+    padding: 1rem 1.25rem;
+}
+
+.budget-list-item,
+.list-item {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: 0.9rem 1rem;
+}
+
+.budget-list-item {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr auto auto;
+}
+
+.budget-list-item-name {
+    font-weight: 700;
+}
+
+.budget-list-item-amount {
+    color: var(--sage-dark);
+    font-weight: 700;
+}
+
+.budget-list-item-date,
+.list-item-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.list-container {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.list-item-edit-button,
+.list-item-delete-button {
+    background: #e1e8e3;
+    color: #5f7064;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.7rem;
+}
+
+.list-item-amount {
+    color: #8c6d5d;
+    font-weight: 700;
+}
+
+.list-item-category,
+.list-item-description {
+    flex: 1 1 7rem;
+}
+
+.expense-filters {
+    margin-top: 1.25rem;
+}
+
+.expense-form {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1rem 0;
+}
+
+.expense-form input,
+.expense-form .expense-description-input,
+.expense-form .category-datalist {
+    min-width: 0;
+}
+
+.expense-form .expense-description-input,
+.expense-form .expense-category {
+    grid-column: span 2;
+}
+
+.empty-budget-list-item,
+.empty-list-item {
+    color: var(--text-muted);
+    display: block;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        padding: 1.25rem 0.75rem 3rem;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-controls,
+    .expense-actions,
+    .expense-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .budget-controls > *,
+    .expense-actions > *,
+    .expense-filters > * {
+        width: 100%;
+    }
+
+    .budget-list-item {
+        grid-template-columns: 1fr auto;
+    }
+
+    .budget-list-item-date {
+        grid-column: span 2;
+    }
+
+    .list-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .list-item-category,
+    .list-item-description,
+    .list-item-date,
+    .list-item-edit-button,
+    .list-item-delete-button {
+        width: 100%;
+    }
+
+    .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-form .expense-description-input,
+    .expense-form .expense-category {
+        grid-column: auto;
+    }
 }
