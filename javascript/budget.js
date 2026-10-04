@@ -1,5 +1,6 @@
 import { inputBudget, inputBudgetName } from "./home.js";
 import { dataState } from "./dataState.js";
+import {capitalizeFirstLetter} from "./expense.js";
 
 export class Budget {
     constructor(name, amount) {
@@ -17,7 +18,7 @@ export function addBudget() {
         alert("Budget amount must be greater than 0");
         return;
     }
-    const budgetName = inputBudgetName.value.trim() || "Unnamed Budget";
+    const budgetName = capitalizeFirstLetter(inputBudgetName.value.trim()) || "Unnamed Budget";
     dataState.budgetArray.push(new Budget(budgetName, budgetValue));
     dataState.budget += budgetValue;
     inputBudget.value = "";

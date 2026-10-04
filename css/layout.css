@@ -145,3 +145,15 @@ button {
     color: var(--app-text-color);
     cursor: pointer;
 }
+
+.budget-list-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.budget-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}

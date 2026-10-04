@@ -24,8 +24,6 @@ export const expenseDialog = document.querySelector('.expense-dialog');
 
 
 
-
-
 export const selectCurrency = document.querySelector('.currency-select');
 
 export const remainingDisplay = document.querySelector('.remaining-display');
@@ -37,11 +35,21 @@ export const inputBudgetName = document.querySelector('.input-budget-name');
 export const inputBudget = document.querySelector('.input-budget');
 
 export const subContainer = document.querySelector('.sub-container');
+export const budgetForm = document.querySelector('.budget-form');
+export const expenseForm = document.querySelector('.expense-form');
 
 //logAll();
 startApp();
 
 //==========================Event Listeners ==========================
+
+budgetForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    addBudget();
+    updateDisplay();
+    dialogAddBudget.close();
+});
+
 buttonCancelBudget.addEventListener("click", function() {
     dialogAddBudget.close();
 });
@@ -49,6 +57,7 @@ buttonCancelBudget.addEventListener("click", function() {
 buttonSaveBudget.addEventListener("click", function() {
     addBudget();
     updateDisplay();
+    dialogAddBudget.close();
 });
 
 buttonAddBudget.addEventListener("click", function() {
@@ -62,12 +71,6 @@ inputBudget.addEventListener("keypress", function(event) {
     }
 });
 
-inputBudgetName.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addBudget();
-        updateDisplay();
-    }
-});
 
 buttonAddExpense.addEventListener("click", function() {
     addExpense();
