@@ -4,8 +4,10 @@
     right: 20px;
     padding: 10px 20px;
     border-radius: 5px;
-    color: white;
+    color: var(--notification-text-color);
     font-weight: bold;
     z-index: 1000;
-    background-color: black;
+    background-color: var(--notification-background-color);
 }
+
+
