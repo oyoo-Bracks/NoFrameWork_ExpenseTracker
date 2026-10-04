@@ -1,6 +1,5 @@
 import { dataState } from "./dataState.js";
 import { expenseList, budgetDisplay, budgetList} from "./home.js";
-import { removeForm } from "./formOperations.js";
 import {
     elementBuilder,
     budgetListElemItemBuilder,
@@ -43,7 +42,6 @@ export function updateRemainingDisplay(value = dataState.remaining) {
 }
 
 export function updateExpenseListDisplay() {
-    removeForm();
     dataState.listToDisplay = dataState.expenseArray;
     sortExpenses();
     filterExpenses();
@@ -65,11 +63,6 @@ export function updateExpenseListDisplay() {
 export function formatCurrency(amount) {
     const amountNum = Number(amount);
     return amountNum.toLocaleString(dataState.locale, { style: 'currency', currency: dataState.currency });
-}
-
-export function cancelExpenseInput() {
-    console.log("cancel clicked");
-    removeForm();
 }
 
 export function showDataStateObject() {

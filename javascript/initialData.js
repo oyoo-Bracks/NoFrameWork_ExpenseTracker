@@ -13,5 +13,8 @@ const expense5 = new Expense(30, "transportation","Bus Pass", Temporal.PlainDate
 initialExpenseArray.push(expense1, expense2, expense3, expense4, expense5);
 
 
-const initialBudget = new Budget("Starting Budget", 1000);
-initialBudgetArray.push(initialBudget);
+const initialBudget1 = new Budget("Food Budget", 1000);
+const initialBudget2 = new Budget("Transportation Budget", 5000);
+const initialBudget3 = new Budget("Utilities Budget", 10000);
+
+initialBudgetArray.push(initialBudget1, initialBudget2, initialBudget3);

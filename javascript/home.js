@@ -1,8 +1,8 @@
 import { addBudget, clearBudget } from "./budget.js";
-import { updateDisplay, cancelExpenseInput } from "./displayer.js";
+import { updateDisplay } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
-import { getFormData, removeForm } from "./formOperations.js";
+import { closeExpenseDialog, getFormData } from "./formOperations.js";
 import { initialExpenseArray, initialBudgetArray } from "./initialData.js";
 
 // =========================DOM Elements ==========================
@@ -17,7 +17,6 @@ export const selectFilterButton = document.querySelector('.filter-select');
 
 //========================Budget Dialog ==========================
 export const dialogAddBudget = document.querySelector('.budget-dialog');
-export const buttonSaveBudget = document.querySelector('.save-budget-button');
 export const buttonCancelBudget = document.querySelector('.cancel-budget-button');
 export const expenseDialog = document.querySelector('.expense-dialog');
 
@@ -54,23 +53,9 @@ buttonCancelBudget.addEventListener("click", function() {
     dialogAddBudget.close();
 });
 
-buttonSaveBudget.addEventListener("click", function() {
-    addBudget();
-    updateDisplay();
-    dialogAddBudget.close();
-});
-
 buttonAddBudget.addEventListener("click", function() {
     dialogAddBudget.showModal();
 });
-
-inputBudget.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addBudget();
-        updateDisplay();
-    }
-});
-
 
 buttonAddExpense.addEventListener("click", function() {
     addExpense();
@@ -128,12 +113,11 @@ subContainer.addEventListener("click", function(event) {
 expenseDialog.addEventListener("click", function(event) {
     const button = event.target.closest("button");
     if (button?.classList.contains("cancel-expense-input")) {
-        cancelExpenseInput();
+        closeExpenseDialog();
         updateDisplay();
     }
 });
 
-// Handle forms created dynamically inside the expense dialog.
 expenseDialog.addEventListener("submit", function(event) {
     event.preventDefault();
     const form = event.target.closest("form");
@@ -146,6 +130,7 @@ expenseDialog.addEventListener("submit", function(event) {
             ? dataState.expenseArray.find(expense => expense.id === Number(editingExpenseId))
             : null;
         getFormData(form, editingExpense);
+        closeExpenseDialog();
         updateDisplay();
     }
 });

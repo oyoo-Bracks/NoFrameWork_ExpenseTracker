@@ -1,8 +1,8 @@
 import { expenseDialog } from "./home.js";
 import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
 
-// Shows the static form for adding or editing an expense.
-export function showExpenseForm(editingExpense = null) {
+// Opens the static expense dialog for adding or editing an expense.
+export function openExpenseDialog(editingExpense = null) {
     const form = expenseDialog.querySelector(".expense-form");
 
     form.reset();
@@ -41,10 +41,9 @@ export function getFormData(form, editingExpense = null) {
         addExpenseData(newExpense);
     }
 
-    removeForm();
 }
 
-export function removeForm() {
+export function closeExpenseDialog() {
     if (expenseDialog.open) {
         expenseDialog.close();
     }

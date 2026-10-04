@@ -1,6 +1,6 @@
 import { dataState } from "./dataState.js";
 import {updateDisplay} from "./displayer.js";
-import {showExpenseForm} from "./formOperations.js";
+import { openExpenseDialog } from "./formOperations.js";
 export class Expense {
     constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO()) {
         this.category = capitalizeFirstLetter(String(category));
@@ -21,7 +21,7 @@ export function addExpense() {
         alert("Please add a budget first before adding expenses.");
         return;
     }
-    showExpenseForm();
+    openExpenseDialog();
 }
 
 export function addExpenseData(expenseObject) {
@@ -49,10 +49,9 @@ export function deleteExpense(expenseId) {
 
 export function editExpense(expenseId) {
     console.log("editExpense called for expenseId: ", expenseId);
-    console.log("Edit Expense BTN clicked for expenseId: ", expenseId); 
     const expenseToEdit = dataState.expenseArray.find(expense => expense.id === expenseId);
     console.table("expenseToEdit: ", expenseToEdit);
-    showExpenseForm(expenseToEdit);
+    openExpenseDialog(expenseToEdit);
 }
 
 export function updateExpenseData(expenseId, updatedExpense) {
