@@ -1,6 +1,7 @@
 import { dataState } from "./dataState.js";
 import {updateDisplay} from "./displayer.js";
 import { openExpenseDialog } from "./formOperations.js";
+import { showNotification } from "./notification.js";
 export class Expense {
     constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO()) {
         this.category = capitalizeFirstLetter(String(category));
@@ -18,7 +19,7 @@ export function capitalizeFirstLetter(string) {
 export function addExpense() {
     if (dataState.budget <= 0) {
         // gonna use a proper notification system later, but for now, just an alert will do
-        alert("Please add a budget first before adding expenses.");
+        showNotification("Please set a budget before adding expenses.", "error");
         return;
     }
     openExpenseDialog();
@@ -27,7 +28,7 @@ export function addExpense() {
 export function addExpenseData(expenseObject) {
      if (expenseObject.amount <= 0) {
         // gonna use a proper notification system later, but for now, just an alert will do
-        alert("Expense amount must be greater than 0");
+        showNotification("Expense amount must be a positive number greater than 0.", "error");
         return;
     }
     dataState.expenseArray.push(expenseObject);

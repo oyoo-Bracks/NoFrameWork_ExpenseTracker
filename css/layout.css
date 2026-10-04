@@ -123,10 +123,7 @@ ul.expense-list {
     gap: 0.5rem;
 }
 
-.budget-list-item {
-    display: flex;
-    gap: 0.5rem;
-}
+
 
 select {
     padding: 0.1rem;
@@ -148,7 +145,7 @@ button {
 
 .budget-list-item {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) max-content;
     gap: 0.5rem;
     padding: 0.2rem;
     border-radius: 0.5rem;
@@ -158,4 +155,20 @@ button {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+}
+
+.budget-list-item-button-container-div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.budget-list-item-container-div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem;
+    border-radius: 0.5rem;
 }

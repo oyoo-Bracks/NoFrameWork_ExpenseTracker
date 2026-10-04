@@ -37,8 +37,16 @@ export function budgetListElemItemBuilder(budgetObject) {
         "budget-list-item-date",
         budgetObject.date.toLocaleString(dataState.locale, { dateStyle: "medium" })
     );
+    const editButton = elementBuilder("button", "budget-list-item-edit-button", "Edit");
+    const deleteButton = elementBuilder("button", "budget-list-item-delete-button", "Delete");
 
-    listElem.replaceChildren(nameElem, amountElem, dateElem);
+    const budgetListItemDiv = elementBuilder("div", "budget-list-item-container-div", "");
+    budgetListItemDiv.replaceChildren(nameElem, amountElem, dateElem);
+
+    const budgetButtonDiv = elementBuilder("div", "budget-list-item-button-container-div", "");
+    budgetButtonDiv.replaceChildren(editButton, deleteButton);
+
+    listElem.replaceChildren(budgetListItemDiv, budgetButtonDiv);
     return listElem;
 }
 

@@ -31,3 +31,16 @@
     border-radius: 0.5rem;
     border-color: var(--modal-border-color);
 }
+
+dialog input {
+    padding: 0.5rem;
+    border: 1px solid var(--modal-border-color);
+    border-radius: 0.25rem;
+    font-size: 1rem;
+}
+
+dialog label {
+    font-size: .5rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
