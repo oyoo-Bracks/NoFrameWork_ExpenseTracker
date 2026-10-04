@@ -17,7 +17,7 @@ body.app-body {
     flex-direction: column;
     gap: 1rem;
     padding: 1rem;
-  
+    
 }
 
 .expenses-section {
@@ -80,6 +80,13 @@ li {
 }
 
 .list-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.list-item-button-container-div {
     display: flex;
     justify-content: space-between;
     align-items: center;
