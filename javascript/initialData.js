@@ -11,5 +11,4 @@ const expense5 = new Expense(30, "transportation","Bus Pass", Temporal.PlainDate
 initialExpenseArray.push(expense1, expense2, expense3, expense4, expense5);
 
 
-export const initialIncome = 1000;
-
+export const initialBudget = 1000;

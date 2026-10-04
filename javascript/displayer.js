@@ -1,8 +1,9 @@
 import { dataState } from "./dataState.js";
-import { expenseList, incomeDisplay} from "./home.js";
+import { expenseList, budgetDisplay, budgetList} from "./home.js";
 import { removeForm } from "./formOperations.js";
 import {
     elementBuilder,
+    budgetListElemItemBuilder,
     expenseListElemItemBuilder,
     buildFilterOptions,
     buildSortOrderOptions
@@ -13,14 +14,27 @@ import { sortExpenses, filterExpenses } from "./sorting-filtering.js";
 export function updateDisplay() {
     buildSortOrderOptions();
     buildFilterOptions();
-    updateIncomeDisplay();
+    updateBudgetDisplay();
+    updateBudgetListDisplay();
     updateRemainingDisplay();
     updateExpenseListDisplay();
     showDataStateObject();
 }
 
-export function updateIncomeDisplay(value = dataState.income) {
-    incomeDisplay.textContent = formatCurrency(value);
+export function updateBudgetDisplay(value = dataState.budget) {
+    budgetDisplay.textContent = formatCurrency(value);
+}
+
+export function updateBudgetListDisplay() {
+    if (dataState.budgetArray.length === 0) {
+        const emptyListItem = elementBuilder("span", "empty-budget-list-item", "No budgets yet");
+        budgetList.replaceChildren(emptyListItem);
+        return;
+    }
+
+    budgetList.replaceChildren(
+        ...dataState.budgetArray.map(budget => budgetListElemItemBuilder(budget))
+    );
 }
 
 export function updateRemainingDisplay(value = dataState.remaining) {

@@ -1,15 +1,15 @@
-import { addIncome ,clearIncome} from "./income.js";
+import { addBudget, clearBudget } from "./budget.js";
 import { updateDisplay, cancelExpenseInput } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
 import { getFormData, removeForm } from "./formOperations.js";
-import { initialExpenseArray, initialIncome } from "./initialData.js";
+import { initialExpenseArray, initialBudget } from "./initialData.js";
 
 // =========================DOM Elements ==========================
-export const buttonAddIncome = document.querySelector('.button-add-income');
+export const buttonAddBudget = document.querySelector('.button-add-budget');
 export const buttonAddExpense = document.querySelector('.button-add-expenses');
 export const buttonClearExpenses = document.querySelector('.button-clear-expenses');
-export const buttonClearIncome = document.querySelector('.button-clear-income');
+export const buttonClearBudget = document.querySelector('.button-clear-budget');
 export const buttonDeleteExpense = document.querySelectorAll('.list-item-delete-button');
 export const selectSortMethodButton = document.querySelector('.sort-select');
 export const selectSortOrderButton = document.querySelector('.order-select');
@@ -19,10 +19,12 @@ export const selectFilterButton = document.querySelector('.filter-select');
 export const selectCurrency = document.querySelector('.currency-select');
 
 export const remainingDisplay = document.querySelector('.remaining-display');
-export const incomeDisplay = document.querySelector('.income-display');
+export const budgetDisplay = document.querySelector('.budget-display');
 
 export const expenseList = document.querySelector('.expense-list');
-export const inputIncome = document.querySelector('.input-income');
+export const budgetList = document.querySelector('.budget-list');
+export const inputBudgetName = document.querySelector('.input-budget-name');
+export const inputBudget = document.querySelector('.input-budget');
 
 export const subContainer = document.querySelector('.sub-container');
 
@@ -31,14 +33,21 @@ startApp();
 
 //==========================Event Listeners ==========================
 
-buttonAddIncome.addEventListener("click", function() {
-    addIncome();
+buttonAddBudget.addEventListener("click", function() {
+    addBudget();
     updateDisplay();
 });
 
-inputIncome.addEventListener("keypress", function(event) {
+inputBudget.addEventListener("keypress", function(event) {
     if (event.key === "Enter") {
-        addIncome();
+        addBudget();
+        updateDisplay();
+    }
+});
+
+inputBudgetName.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        addBudget();
         updateDisplay();
     }
 });
@@ -53,8 +62,8 @@ buttonClearExpenses.addEventListener("click", function() {
     updateDisplay();
 });
 
-buttonClearIncome.addEventListener("click", function() {
-    clearIncome();
+buttonClearBudget.addEventListener("click", function() {
+    clearBudget();
     updateDisplay();
 });
 
@@ -154,5 +163,5 @@ function startApp () {
 
 function useInitialData() {
     dataState.expenseArray = initialExpenseArray;
-    dataState.income = initialIncome;
+    dataState.budget = initialBudget;
 }
