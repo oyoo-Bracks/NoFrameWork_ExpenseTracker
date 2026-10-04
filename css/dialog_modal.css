@@ -1,0 +1,22 @@
+
+
+.budget-dialog {
+    margin: 0 auto;
+    max-width: 32rem;
+    padding: 1rem;
+    width: calc(100% - 2rem);
+    position: fixed;
+    top: 20vh;
+    border-radius: 0.5rem;
+    border-color: var(--primary-color);
+}
+
+.budget-dialog::backdrop {
+    background:var(--modal-backdrop-color);
+}
+
+.budget-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

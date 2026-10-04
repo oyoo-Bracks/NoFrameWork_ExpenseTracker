@@ -17,7 +17,6 @@ export function addBudget() {
         alert("Budget amount must be greater than 0");
         return;
     }
-
     const budgetName = inputBudgetName.value.trim() || "Unnamed Budget";
     dataState.budgetArray.push(new Budget(budgetName, budgetValue));
     dataState.budget += budgetValue;

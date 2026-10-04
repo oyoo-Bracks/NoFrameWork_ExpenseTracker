@@ -15,6 +15,15 @@ export const selectSortMethodButton = document.querySelector('.sort-select');
 export const selectSortOrderButton = document.querySelector('.order-select');
 export const selectFilterButton = document.querySelector('.filter-select');
 
+//========================Budget Dialog ==========================
+export const dialogAddBudget = document.querySelector('.budget-dialog');
+export const buttonSaveBudget = document.querySelector('.save-budget-button');
+export const buttonCancelBudget = document.querySelector('.cancel-budget-button');
+
+
+
+
+
 
 export const selectCurrency = document.querySelector('.currency-select');
 
@@ -32,10 +41,17 @@ export const subContainer = document.querySelector('.sub-container');
 startApp();
 
 //==========================Event Listeners ==========================
+buttonCancelBudget.addEventListener("click", function() {
+    dialogAddBudget.close();
+});
 
-buttonAddBudget.addEventListener("click", function() {
+buttonSaveBudget.addEventListener("click", function() {
     addBudget();
     updateDisplay();
+});
+
+buttonAddBudget.addEventListener("click", function() {
+    dialogAddBudget.showModal();
 });
 
 inputBudget.addEventListener("keypress", function(event) {
