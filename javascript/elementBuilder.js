@@ -11,10 +11,18 @@ export function expenseListElemItemBuilder(expenseObject) {
     const descriptionElem = elementBuilder("span", "list-item-description", expenseObject.description);
     const amountElem = elementBuilder("span", "list-item-amount", formatCurrency(expenseObject.amount));
     const dateElem = elementBuilder("span", "list-item-date", expenseObject.date.toLocaleString(dataState.locale, { dateStyle: 'short', timeStyle: 'short' }));
+
+    const divForListItems = elementBuilder("div", "list-item-container-div", "");
+    divForListItems.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem);
+   
+
     const editButton = elementBuilder("button", "list-item-edit-button", "Edit");
     const deleteButton = elementBuilder("button", "list-item-delete-button", "Delete");
 
-    listContainer.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem, editButton, deleteButton);
+    const divForButtons = elementBuilder("div", "list-item-button-container-div", "");
+    divForButtons.replaceChildren(editButton, deleteButton);
+
+    listContainer.replaceChildren(divForListItems, divForButtons);
     listElem.append(listContainer);
 
     return listElem;
