@@ -31,6 +31,7 @@ export function expenseListElemItemBuilder(expenseObject) {
 
 export function budgetListElemItemBuilder(budgetObject) {
     const listElem = elementBuilder("li", "budget-list-item", "");
+    listElem.id = budgetObject.id;
     const nameElem = elementBuilder("span", "budget-list-item-name", budgetObject.name);
     const amountElem = elementBuilder("span", "budget-list-item-amount", formatCurrency(budgetObject.amount));
     const dateElem = elementBuilder(

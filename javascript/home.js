@@ -1,4 +1,4 @@
-import { addBudget, clearBudget } from "./budget.js";
+import { addBudget, clearBudget, deleteBudget, editBudget } from "./budget.js";
 import { updateDisplay } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
@@ -44,16 +44,28 @@ startApp();
 
 budgetForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    addBudget();
+    const editingBudgetId = budgetForm.dataset.editingBudgetId;
+    const editingBudget = editingBudgetId
+        ? editBudget(Number(editingBudgetId))
+        : null;
+    const saved = addBudget(editingBudget);
+    if (!saved) {
+        return;
+    }
     updateDisplay();
     dialogAddBudget.close();
+    delete budgetForm.dataset.editingBudgetId;
 });
 
 buttonCancelBudget.addEventListener("click", function() {
     dialogAddBudget.close();
+    budgetForm.reset();
+    delete budgetForm.dataset.editingBudgetId;
 });
 
 buttonAddBudget.addEventListener("click", function() {
+    budgetForm.reset();
+    delete budgetForm.dataset.editingBudgetId;
     dialogAddBudget.showModal();
 });
 
@@ -107,6 +119,31 @@ subContainer.addEventListener("click", function(event) {
         const expenseId = button.closest("li").id;
         console.log("Edit button clicked for expenseId: ", expenseId);
         editExpense(Number(expenseId));
+    }
+});
+
+budgetList.addEventListener("click", function(event) {
+    const button = event.target.closest("button");
+    if (!button) {
+        return;
+    }
+
+    const budgetId = Number(button.closest("li").id);
+    if (button.classList.contains("budget-list-item-delete-button")) {
+        deleteBudget(budgetId);
+        updateDisplay();
+    }
+
+    if (button.classList.contains("budget-list-item-edit-button")) {
+        const budgetToEdit = editBudget(budgetId);
+        if (!budgetToEdit) {
+            return;
+        }
+        budgetForm.dataset.editingBudgetId = String(budgetToEdit.id);
+        inputBudgetName.value = budgetToEdit.name;
+        inputBudget.value = String(budgetToEdit.amount);
+        dialogAddBudget.showModal();
+        inputBudgetName.focus();
     }
 });
 
