@@ -3,7 +3,6 @@
     padding: 0;
     box-sizing: border-box;
   
-    overflow-wrap: break-word;
 }
 
 
@@ -23,8 +22,8 @@ body.app-body {
     margin:auto;
     margin-top: 1rem;
     width: 95vw;
-    height: 97vh;
-    max-height: 97vh;
+    height: calc(97vh - 1rem);
+    max-height: calc(97vh - 1rem);
     border: 1px solid var(--app-border-color);
     border-radius: var(--app-border-radius);
 }
@@ -209,6 +208,7 @@ button {
     padding: 0.2rem;
     border-radius: 0.5rem;
     border: 1px solid var(--app-border-color);
+    width: 100%;
 }
 
 span.budget-list-item-name {
@@ -241,6 +241,16 @@ span.budget-display,span.remaining-display {
     border-radius: 0.5rem;
     border: 1px solid var(--app-border-color);  
     width: 100%;
+}
+
+.budget-list-item-name,
+.budget-list-item-amount,
+.budget-list-item-date,
+.list-item-category,
+.list-item-description,
+.list-item-amount,
+.list-item-date {
+    overflow-wrap: break-word;
 }
 
 .budget-list::-webkit-scrollbar,

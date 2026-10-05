@@ -44,7 +44,7 @@ dialog input {
 }
 
 dialog label {
-    font-size: .5rem;
+    font-size: 0.875rem;
     font-weight: bold;
     margin-bottom: 0.25rem;
 }
@@ -73,3 +73,6 @@ dialog label {
     margin: auto;
 }
 
+.confirm-form > .dialog-buttons {
+    width: auto;
+}
