@@ -1,0 +1,54 @@
+@media (min-width: 768px) {
+    .main-container {
+        display: grid;
+        grid-template-columns: minmax(16rem, 0.35fr) minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-areas:
+            "header header"
+            "summary summary"
+            "budgets expenses";
+        column-gap: 1rem;
+        row-gap: 0.7rem;
+        align-items: start;
+    }
+
+    .app-header {
+        grid-area: header;
+    }
+
+    .summary-section {
+        grid-area: summary;
+    }
+
+    .budgets-section {
+        grid-area: budgets;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+    }
+
+    .expenses-section {
+        grid-area: expenses;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+    }
+
+    .sub-container {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .budget-list {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+    }
+
+    .expense-list {
+        max-height: none;
+    }
+}
