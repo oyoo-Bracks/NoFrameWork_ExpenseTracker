@@ -1,5 +1,7 @@
 import { inputBudget, inputBudgetName } from "./home.js";
 import { dataState } from "./dataState.js";
+import {capitalizeFirstLetter} from "./expense.js";
+import { showNotification } from "./notification.js";
 
 export class Budget {
     constructor(name, amount) {
@@ -14,11 +16,10 @@ export function addBudget() {
     console.log("Add Budget BTN clicked");
     const budgetValue = Number(inputBudget.value.trim());
     if (!Number.isFinite(budgetValue) || budgetValue <= 0) {
-        alert("Budget amount must be greater than 0");
+        showNotification("Budget amount must be a positive number greater than 0.", "error");
         return;
     }
-
-    const budgetName = inputBudgetName.value.trim() || "Unnamed Budget";
+    const budgetName = capitalizeFirstLetter(inputBudgetName.value.trim()) || "Unnamed Budget";
     dataState.budgetArray.push(new Budget(budgetName, budgetValue));
     dataState.budget += budgetValue;
     inputBudget.value = "";

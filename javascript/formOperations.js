@@ -1,55 +1,54 @@
-import { dataState } from "./dataState.js";
-import { updateDisplay, cancelExpenseInput } from "./displayer.js";
-import { elementBuilder, buildExpenseForm } from "./elementBuilder.js";
-import {subContainer, expenseList} from "./home.js";
+import { expenseDialog } from "./home.js";
 import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
 
-//shows the form for adding or editing an expense object
-export function showExpenseForm(editingExpense = null) {
-    console.log("showExpenseForm called");
+// Opens the static expense dialog for adding or editing an expense.
+export function openExpenseDialog(editingExpense = null) {
+    const form = expenseDialog.querySelector(".expense-form");
 
-    console.log("editingExpense Exists: ", editingExpense !== null);
-    let form;
+    form.reset();
+    delete form.dataset.editingExpenseId;
+
     if (editingExpense !== null) {
-        console.table("Editing existing expense via form", editingExpense);
-        form = buildExpenseForm(editingExpense);
         form.dataset.editingExpenseId = String(editingExpense.id);
+        form.elements.amount.value = editingExpense.amount;
+        form.elements.category.value = editingExpense.category;
+        form.elements.description.value = editingExpense.description;
+        form.elements.date.value = editingExpense.date.toPlainDate().toString();
     }
 
-    else {
-        console.log("Creating new expense form");
-        form = buildExpenseForm();
-    }
-
-    //shows the form in the subContainer, replacing the expense list
-    subContainer.replaceChildren(form);
-
-    //fpcus the amount input field when the form is displayed
+    expenseDialog.showModal();
     form.elements.amount.focus();
 }
 
-
-//get the form data and create a new expense object
+// Reads the form data and creates or updates an expense.
 export function getFormData(form, editingExpense = null) {
-    console.log("getting form data");
-
-    const category = form.elements.category.value.trim()? form.elements.category.value.trim() : "Miscellaneous";
-    const description = form.elements.description.value.trim()? form.elements.description.value.trim() : "No description provided";
+    const category = form.elements.category.value.trim()
+        ? form.elements.category.value.trim()
+        : "Miscellaneous";
+    const description = form.elements.description.value.trim()
+        ? form.elements.description.value.trim()
+        : "No description provided";
     const amount = form.elements.amount.value.trim();
     const dateInput = form.elements.date.value.trim();
-    const date = dateInput ? Temporal.PlainDateTime.from(dateInput) : Temporal.Now.plainDateTimeISO();
+    const date = dateInput
+        ? Temporal.PlainDateTime.from(dateInput)
+        : Temporal.Now.plainDateTimeISO();
     const newExpense = new Expense(amount, category, description, date);
-    
+
     if (editingExpense !== null) {
         updateExpenseData(editingExpense.id, newExpense);
+    } else {
+        addExpenseData(newExpense);
     }
-    else {
 
-        addExpenseData(newExpense)
-    };
-    form.reset();
-    removeForm();
 }
-export function removeForm() {
-    subContainer.replaceChildren(expenseList); 
+
+export function closeExpenseDialog() {
+    if (expenseDialog.open) {
+        expenseDialog.close();
+    }
+
+    const form = expenseDialog.querySelector(".expense-form");
+    form.reset();
+    delete form.dataset.editingExpenseId;
 }

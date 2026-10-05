@@ -1,0 +1,18 @@
+:root {
+    --app-background-color: #d9dadd;
+    --app-surface-color: #ececef;
+    --app-surface-muted-color: #c9cbd0;
+    --app-text-color: #34363d;
+    --app-muted-text-color: #656873;
+    --app-border-color: #858893;
+    --primary-color: #8178a8;
+    --button-background-color: #b8b3d1;
+    --button-hover-background-color: #a79fc5;
+    --success-color: #739b88;
+    --warning-color: #ad8c5c;
+    --error-color: #b87883;
+    --modal-backdrop-color: rgba(52, 54, 61, 0.48);
+    --modal-border-color: #858893;
+    --notification-background-color: #656873;
+    --notification-text-color: #f4f4f5;
+}

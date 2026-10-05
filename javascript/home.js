@@ -1,8 +1,8 @@
 import { addBudget, clearBudget } from "./budget.js";
-import { updateDisplay, cancelExpenseInput } from "./displayer.js";
+import { updateDisplay } from "./displayer.js";
 import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense.js";
 import {dataState} from "./dataState.js";
-import { getFormData, removeForm } from "./formOperations.js";
+import { closeExpenseDialog, getFormData } from "./formOperations.js";
 import { initialExpenseArray, initialBudgetArray } from "./initialData.js";
 
 // =========================DOM Elements ==========================
@@ -14,6 +14,13 @@ export const buttonDeleteExpense = document.querySelectorAll('.list-item-delete-
 export const selectSortMethodButton = document.querySelector('.sort-select');
 export const selectSortOrderButton = document.querySelector('.order-select');
 export const selectFilterButton = document.querySelector('.filter-select');
+
+//========================Budget Dialog ==========================
+export const dialogAddBudget = document.querySelector('.budget-dialog');
+export const buttonCancelBudget = document.querySelector('.cancel-budget-button');
+export const expenseDialog = document.querySelector('.expense-dialog');
+
+
 
 
 export const selectCurrency = document.querySelector('.currency-select');
@@ -27,34 +34,31 @@ export const inputBudgetName = document.querySelector('.input-budget-name');
 export const inputBudget = document.querySelector('.input-budget');
 
 export const subContainer = document.querySelector('.sub-container');
+export const budgetForm = document.querySelector('.budget-form');
+export const expenseForm = document.querySelector('.expense-form');
 
 //logAll();
 startApp();
 
 //==========================Event Listeners ==========================
 
-buttonAddBudget.addEventListener("click", function() {
+budgetForm.addEventListener("submit", function(event) {
+    event.preventDefault();
     addBudget();
     updateDisplay();
+    dialogAddBudget.close();
 });
 
-inputBudget.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addBudget();
-        updateDisplay();
-    }
+buttonCancelBudget.addEventListener("click", function() {
+    dialogAddBudget.close();
 });
 
-inputBudgetName.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addBudget();
-        updateDisplay();
-    }
+buttonAddBudget.addEventListener("click", function() {
+    dialogAddBudget.showModal();
 });
 
 buttonAddExpense.addEventListener("click", function() {
     addExpense();
-
 });
 
 buttonClearExpenses.addEventListener("click", function() {
@@ -104,14 +108,17 @@ subContainer.addEventListener("click", function(event) {
         console.log("Edit button clicked for expenseId: ", expenseId);
         editExpense(Number(expenseId));
     }
-    if (button.classList.contains("cancel-expense-input")) {
-        cancelExpenseInput();
+});
+
+expenseDialog.addEventListener("click", function(event) {
+    const button = event.target.closest("button");
+    if (button?.classList.contains("cancel-expense-input")) {
+        closeExpenseDialog();
         updateDisplay();
     }
 });
 
-//adding event listener to form 
-subContainer.addEventListener("submit", function(event) {
+expenseDialog.addEventListener("submit", function(event) {
     event.preventDefault();
     const form = event.target.closest("form");
     if (!form) {
@@ -123,7 +130,7 @@ subContainer.addEventListener("submit", function(event) {
             ? dataState.expenseArray.find(expense => expense.id === Number(editingExpenseId))
             : null;
         getFormData(form, editingExpense);
-        subContainer.replaceChildren(expenseList);
+        closeExpenseDialog();
         updateDisplay();
     }
 });

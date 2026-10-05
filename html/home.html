@@ -5,6 +5,11 @@
     <title>Expense Tracker</title>
     <script type="module" src="../javascript/home.js" defer> </script>
     <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/dialog_modal.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/notification.css">
+
+    <script type="module" src="../javascript/notification.js" defer></script>
 </head>
 <body class="app-body">
     <div class="main-container">
@@ -13,76 +18,146 @@
         </header>
 
         <section class="summary-section">
-            <div class="summary-item budget-summary">
-                <span class="budget-label">Total Budget:</span>
-                <span class="budget-display"></span>
-            </div>
-            <div class="summary-item remaining-summary">
-                <span class="remaining-label">Remaining:</span>
-                <span class="remaining-display">Remaining: $0.00</span>
-            </div>
+            <span class="budget-label">Total Budget:</span>
+            <span class="budget-display"></span>
+          
+            <label class="currency-control">
+                <select name="currency" class="currency-select">
+                    <option class="currency-option" value="PHP">PHP</option>
+                    <option class="currency-option" value="USD">USD</option>
+                </select>
+            </label>
+
+           
+            <span class="remaining-label">Remaining:</span>
+            <span class="remaining-display">Remaining: $0.00</span>
+    
         </section>
-
-        <section class="budget-section">
-            <div class="budget-controls">
-                <label class="currency-control">
-                    <span class="currency-label">Currency:</span>
-                    <select name="currency" class="currency-select">
-                        <option class="currency-option" value="PHP">PHP</option>
-                        <option class="currency-option" value="USD">USD</option>
-                    </select>
-                </label>
-
-                <input name="input-budget-name" type="text" class="input-budget-name" placeholder="Budget name">
-                <input name="input-budget" data-currency="USD" min="0" step="50" type="number" class="input-budget" placeholder="Enter budget amount">
+        
+        <section class="budgets-section">
+            <div class="budget-header-container">
+                <h4 class="budget-list-title">My Budgets</h4>
+            <div class="budget-actions">
                 <button class="button-add-budget">Add Budget</button>
                 <button class="button-clear-budget">Clear Budget</button>
             </div>
-        </section>
+            </div>
 
-        <section class="budgets-section">
-            <h2 class="budget-list-title">My Budgets</h2>
             <ul class="budget-list"></ul>
         </section>
 
-        <section class="expense-controls-section">
-            <div class="expense-actions">
-                <button class="button-add-expenses">Add Expense</button>
-                <button class="button-clear-expenses">Clear Expenses</button>
-            </div>
-
-            <div class="expense-filters">
-                <label class="sort-method-control">
-                    <span class="sort-method-label">Sort by:</span>
-                    <select name="sort" class="sort-select">
-                        <option class="sort-method-option" value="date">Sort by Date</option>
-                        <option class="sort-method-option" value="amount">Sort by Amount</option>
-                    </select>
-                </label>
-                <label class="sort-order-control">
-                    <span class="sort-order-label">Order:</span>
-                    <select name="sort-order" class="order-select">
-                        <option class="sort-order-option" value="descending">Descending</option>
-                        <option class="sort-order-option" value="ascending">Ascending</option>
-                    </select>
-                </label>
-                <label class="filter-control">
-                    <span class="filter-label">Category:</span>
-                    <select name="filter" class="filter-select">
-                        <option class="filter-option" value="all">All</option>
-                    </select>
-                </label>
-            </div>
-        </section>
-
         <section class="expenses-section">
-            <h2 class="expense-list-title">My Expenses</h2>
+            <div class="expense-title-container">
+                <h3 class="expense-list-title">My Expenses</h3>
+                <div class="expense-actions">
+                    <button class="button-add-expenses">Add Expense</button>
+                    <button class="button-clear-expenses">Clear Expenses</button>
+                </div>
+            </div>
+
+             <div class="expense-filters">
+                <div class="sort-container">
+                    <label class="sort-method-control">
+                        <span class="sort-method-label">Sort by:</span>
+                        <select name="sort" class="sort-select">
+                            <option class="sort-method-option" value="date">Date</option>
+                            <option class="sort-method-option" value="amount">Amount</option>
+                        </select>
+                    </label>
+                    <label class="sort-order-control">
+                        <span class="sort-order-label">Order:</span>
+                        <select name="sort-order" class="order-select">
+                            <option class="sort-order-option" value="descending">Descending</option>
+                            <option class="sort-order-option" value="ascending">Ascending</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="filter-container">
+                    <label class="filter-control">
+                        <span class="filter-label">Category:</span>
+                        <select name="filter" class="filter-select">
+                            <option class="filter-option" value="all">All</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
 
             <div class="sub-container">
                 <ul class="expense-list"></ul>
             </div>
         </section>
     </div>
+
+
+     <dialog class="budget-dialog">
+            <form method="dialog" class="budget-form">
+                <label for="budget-name">Budget Name:</label>
+                <input type="text" id="budget-name" class="input-budget-name" name="input-budget-name" 
+                    placeholder="Budget name" required>
+
+                <label for="budget-amount">Budget Amount:</label>
+                <input type="number" id="budget-amount" name="input-budget" min="0" step="50" class="input-budget" 
+                    placeholder="Enter budget amount" required>
+
+                <div class="dialog-buttons">
+                    <button type="submit" class="save-budget-button">Save Budget</button>
+                    <button type="button" class="cancel-budget-button">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="expense-dialog">
+            <form class="expense-form">
+                <label for="expense-amount">Amount</label>
+                <input
+                    id="expense-amount"
+                    class="expense-amount-input"
+                    name="amount"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Expense Amount"
+                    required
+                >
+
+                <label for="expense-category">Category</label>
+                <input
+                    id="expense-category"
+                    class="expense-category"
+                    name="category"
+                    list="category-datalist"
+                    placeholder="Food, Transportation, Utilities"
+                >
+                <datalist id="category-datalist">
+                    <option value="Food"></option>
+                    <option value="Transportation"></option>
+                    <option value="Utilities"></option>
+                </datalist>
+
+                <label for="expense-description">Description</label>
+                <input
+                    id="expense-description"
+                    class="expense-description-input"
+                    name="description"
+                    placeholder="Expense Description"
+                >
+
+                <label for="expense-date">Date</label>
+                <input
+                    id="expense-date"
+                    class="expense-date-input"
+                    name="date"
+                    type="date"
+                >
+                
+                <button type="submit" class="expense-submit-button">Save</button>
+                <button type="button" class="cancel-expense-input">Cancel</button>
+            </form>
+        </dialog>
+
+        <div class="notification" role="status" aria-atomic="true"
+            hidden>
+        </div>
 
    
 </body>

@@ -1,0 +1,48 @@
+
+
+.budget-dialog {
+    margin: 0 auto;
+    max-width: 32rem;
+    padding: 1rem;
+    width: calc(100% - 2rem);
+    position: fixed;
+    top: 20vh;
+    border-radius: 0.5rem;
+    border-color: var(--primary-color);
+}
+
+.budget-dialog::backdrop,.expense-dialog::backdrop {
+    background:var(--modal-backdrop-color);
+}
+
+.budget-form, .expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.expense-dialog {
+    margin: 0 auto;
+    max-width: 32rem;
+    padding: 1rem;
+    width: calc(100% - 2rem);
+    position: fixed;
+    top: 20vh;
+    border-radius: 0.5rem;
+    border-color: var(--modal-border-color);
+}
+
+dialog input {
+    padding: 0.5rem;
+    border: 1px solid var(--modal-border-color);
+    background-color: var(--app-surface-color);
+    color: var(--app-text-color);
+    border-radius: 0.25rem;
+    font-size: 1rem;
+}
+
+dialog label {
+    font-size: .5rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}

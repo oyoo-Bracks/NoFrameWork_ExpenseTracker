@@ -1,0 +1,13 @@
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: var(--notification-text-color);
+    font-weight: bold;
+    z-index: 1000;
+    background-color: var(--notification-background-color);
+}
+
+
