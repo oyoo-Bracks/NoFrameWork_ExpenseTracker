@@ -1,4 +1,7 @@
 @media (min-width: 768px) {
+    * {
+        
+    }
     .main-container {
         display: grid;
         grid-template-columns: minmax(16rem, 0.35fr) minmax(0, 1fr);
@@ -14,10 +17,14 @@
 
     .app-header {
         grid-area: header;
+        display:block;
+        margin:auto;
     }
 
     .summary-section {
         grid-area: summary;
+        display: grid;
+        grid-template-columns: max-content max-content 1fr;
     }
 
     .budgets-section {
@@ -50,5 +57,44 @@
 
     .expense-list {
         max-height: none;
+    }
+
+    .expense-title-container {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 1rem;
+        align-items: center;
+        justify-items: center;
+    }
+
+    .budget-header-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .expense-filters {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .sort-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    div.budget-list-item-container-div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        width: 100%;
+    }
+
+    div.budget-list-item-container-div > span {
+        text-align: center;
     }
 }
