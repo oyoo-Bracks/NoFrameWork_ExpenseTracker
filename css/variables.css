@@ -1,19 +1,19 @@
 :root {
-    --app-background-color: #d9dadd;
-    --app-surface-color: #ececef;
+    --app-background-color: #f4f5f8;
+    --app-surface-color: #ffffff;
     --app-border-radius: 0.5rem;
-    --app-surface-muted-color: #c9cbd0;
-    --app-text-color: #34363d;
-    --app-muted-text-color: #656873;
-    --app-border-color: #858893;
-    --primary-color: #8178a8;
-    --button-background-color: #b8b3d1;
-    --button-hover-background-color: #a79fc5;
-    --success-color: #739b88;
-    --warning-color: #ad8c5c;
-    --error-color: #b87883;
+    --app-surface-muted-color: #eef0f5;
+    --app-text-color: #252936;
+    --app-muted-text-color: #687083;
+    --app-border-color: #d9dde7;
+    --primary-color: #6d63a2;
+    --button-background-color: #e8e5f4;
+    --button-hover-background-color: #dcd7ee;
+    --success-color: #4d8b6f;
+    --warning-color: #ad7b35;
+    --error-color: #b65c6d;
     --modal-backdrop-color: rgba(52, 54, 61, 0.48);
-    --modal-border-color: #858893;
-    --notification-background-color: #656873;
-    --notification-text-color: #f4f4f5;
+    --modal-border-color: #d9dde7;
+    --notification-background-color: #303442;
+    --notification-text-color: #f8f9fc;
 }

@@ -8,7 +8,9 @@
     position: fixed;
     top: 20vh;
     border-radius: 0.5rem;
-    border-color: var(--primary-color);
+    border: 1px solid var(--app-border-color);
+    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    background-color: var(--app-surface-color);
 }
 
 .budget-dialog::backdrop,.expense-dialog::backdrop, .confirm-dialog::backdrop {
@@ -31,12 +33,14 @@
     position: fixed;
     top: 20vh;
     border-radius: 0.5rem;
-    border-color: var(--modal-border-color);
+    border: 1px solid var(--app-border-color);
+    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    background-color: var(--app-surface-color);
 }
 
 dialog input {
     padding: 0.5rem;
-    border: 1px solid var(--modal-border-color);
+    border: 1px solid var(--app-border-color);
     background-color: var(--app-surface-color);
     color: var(--app-text-color);
     border-radius: 0.25rem;
@@ -58,7 +62,9 @@ dialog label {
     position: fixed;
     top: 20vh;
     border-radius: 0.5rem;
-    border-color: var(--modal-border-color);
+    border: 1px solid var(--app-border-color);
+    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    background-color: var(--app-surface-color);
 }
 
 .expense-form > *, .budget-form > * {
