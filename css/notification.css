@@ -1,13 +1,39 @@
-.notification {
+.notification-container {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 10px 20px;
-    border-radius: 5px;
-    color: var(--notification-text-color);
-    font-weight: bold;
+    top: 1rem;
+    right: 1rem;
     z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(24rem, calc(100vw - 2rem));
 }
 
+.notification {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--app-border-color);
+    border-left: 0.35rem solid var(--notification-accent-color);
+    border-radius: var(--app-border-radius);
+    color: var(--notification-text-color);
+    background-color: var(--notification-background-color);
+    box-shadow: 0 0.35rem 1rem rgba(52, 54, 61, 0.2);
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
 
+.notification.info {
+    --notification-accent-color: var(--primary-color);
+}
+
+.notification.success {
+    --notification-accent-color: var(--success-color);
+}
+
+.notification.warning {
+    --notification-accent-color: var(--warning-color);
+}
+
+.notification.error {
+    --notification-accent-color: var(--error-color);
+}
