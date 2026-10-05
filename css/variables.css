@@ -1,6 +1,7 @@
 :root {
     --app-background-color: #d9dadd;
     --app-surface-color: #ececef;
+    --app-border-radius: 0.5rem;
     --app-surface-muted-color: #c9cbd0;
     --app-text-color: #34363d;
     --app-muted-text-color: #656873;
