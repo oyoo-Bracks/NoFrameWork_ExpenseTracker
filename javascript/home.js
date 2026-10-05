@@ -19,8 +19,8 @@ export const selectFilterButton = document.querySelector('.filter-select');
 export const dialogAddBudget = document.querySelector('.budget-dialog');
 export const buttonCancelBudget = document.querySelector('.cancel-budget-button');
 export const expenseDialog = document.querySelector('.expense-dialog');
-
-
+export const confirmDialog = document.querySelector('.confirm-dialog');
+export const confirmMessage = confirmDialog.querySelector('.confirm-message');
 
 
 export const selectCurrency = document.querySelector('.currency-select');
@@ -41,6 +41,8 @@ export const expenseForm = document.querySelector('.expense-form');
 startApp();
 
 //==========================Event Listeners ==========================
+
+
 
 budgetForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -74,13 +76,15 @@ buttonAddExpense.addEventListener("click", function() {
 });
 
 buttonClearExpenses.addEventListener("click", function() {
-    clearExpenses();
-    updateDisplay();
+    confirmMessage.textContent = "Are you sure you want to clear all expenses?";
+    confirmDialog.dataset.action = "clear-expenses";
+    confirmDialog.showModal();
 });
 
 buttonClearBudget.addEventListener("click", function() {
-    clearBudget();
-    updateDisplay();
+    confirmMessage.textContent = "Are you sure you want to clear all budgets?";
+    confirmDialog.dataset.action = "clear-budgets";
+    confirmDialog.showModal();
 });
 
 selectCurrency.addEventListener("change", function() {
@@ -145,6 +149,22 @@ budgetList.addEventListener("click", function(event) {
         dialogAddBudget.showModal();
         inputBudgetName.focus();
     }
+});
+
+confirmDialog.addEventListener("submit", function(event) {
+    if (event.submitter.value !== "confirm") {
+        delete confirmDialog.dataset.action;
+        return;
+    }
+
+    if (confirmDialog.dataset.action === "clear-expenses") {
+        clearExpenses();
+    } else if (confirmDialog.dataset.action === "clear-budgets") {
+        clearBudget();
+    }
+
+    delete confirmDialog.dataset.action;
+    updateDisplay();
 });
 
 expenseDialog.addEventListener("click", function(event) {
