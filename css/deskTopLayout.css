@@ -31,6 +31,7 @@
         grid-area: budgets;
         min-width: 0;
         align-self: start;
+        height: 100%;
     }
 
     .expenses-section {
@@ -50,7 +51,7 @@
     .budget-list {
         flex: 1;
         min-height: 0;
-        max-height: min(24rem, calc(100vh - 12rem));
+        max-height: 100%;
         overflow-y: auto;
     }
 
