@@ -100,12 +100,12 @@
 
     div.list-item-button-container-div {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         gap: 0.3rem;
     }
 
     div.list-item-button-container-div > button {
-        width: max-content;
+        width: 100%;
     }
 
 
