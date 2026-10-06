@@ -48,13 +48,16 @@
     }
 
 
-    ul.budget-list, ul.expense-list, div.sub-container {
+    ul.budget-list, ul.expense-list {
         min-height: 0;
         max-height: 100%;
         overflow-y: auto;
     }
 
-
+    .sub-container {
+        max-height: max-content;
+        overflow-y: auto;
+    }
 
     .expense-title-container {
         display: flex;
@@ -93,6 +96,13 @@
 
     div.budget-list-item-container-div > span {
         text-align: center;
+    }
+
+    div.list-item-button-container-div {
+        display: flex;
+        flex-direction: row;
+        gap: 0.3rem;
+        justify-content: center;
     }
 
 

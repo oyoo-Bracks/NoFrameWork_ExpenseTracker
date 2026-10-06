@@ -3,7 +3,6 @@
     padding: 0;
     box-sizing: border-box;  
     overflow-wrap: break-word;
-    outline: tomato 1px dotted;
 }
 
 
@@ -201,6 +200,12 @@ select {
     background-color: var(--app-surface-muted-color);
     color: var(--app-text-color);
     cursor: pointer;
+}
+
+option {
+    background-color: var(--app-options-background-color);
+    border: 1px solid var(--app-border-color);
+    color: var(--app-text-color);
 }
 
 button {
