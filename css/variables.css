@@ -7,7 +7,6 @@
     --app-text-color: #e3e5e3;
     --app-muted-text-color: #b7bcc0;
     --app-border-color: #737a80;
-    --app-options-background-color: #4b5056;
     --primary-color: #a4a8bd;
     --primary-soft-color: #69717d;
     --button-background-color: #777d91;
@@ -21,6 +20,6 @@
     --error-color: #c28d96;
     --modal-backdrop-color: rgba(24, 27, 30, 0.62);
     --modal-border-color: #737a80;
-    --notification-background-color: #292d32;
+    --notification-background-color: rgba(52, 55, 65, 0.938);
     --notification-text-color: #edf0ed;
 }
