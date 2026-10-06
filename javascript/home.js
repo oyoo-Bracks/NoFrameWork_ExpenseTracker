@@ -161,8 +161,11 @@ confirmDialog.addEventListener("submit", function(event) {
 
     if (confirmDialog.dataset.action === "clear-expenses") {
         clearExpenses();
+        showNotification("All expenses cleared successfully!", "success");
+        
     } else if (confirmDialog.dataset.action === "clear-budgets") {
         clearBudget();
+        showNotification("All budgets cleared successfully!", "success");
     }
 
     delete confirmDialog.dataset.action;
