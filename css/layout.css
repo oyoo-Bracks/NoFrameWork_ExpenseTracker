@@ -127,6 +127,7 @@ li {
     background-color: var(--app-surface-muted-color);
     border-radius: 0.5rem;
     height: 100%;
+    gap: 0.3rem;
 }
 
 .list-item-button-container-div {
@@ -135,6 +136,7 @@ li {
     align-items: center;
     gap: 0.5rem;
     padding: 0.2rem;
+    
 }
 
 .list-item-button-container-div button {
@@ -151,11 +153,35 @@ li {
 .list-item-button-container-div .list-item-edit-button,
 .budget-list-item-button-container-div .budget-list-item-edit-button {
     background-color: var(--edit-button-color);
+    color: #f2f4f6;
 }
 
 .list-item-button-container-div .list-item-delete-button,
 .budget-list-item-button-container-div .budget-list-item-delete-button {
     background-color: var(--delete-button-color);
+    color: #f9eef0;
+}
+
+.button-add-budget,
+.button-add-expenses {
+    background-color: var(--add-button-color);
+    color: #eef5f1;
+}
+
+.button-clear-budget,
+.button-clear-expenses {
+    background-color: var(--delete-button-color);
+    color: #f9eef0;
+}
+
+.button-add-budget:hover,
+.button-add-expenses:hover {
+    background-color: var(--add-button-hover-color);
+}
+
+.button-clear-budget:hover,
+.button-clear-expenses:hover {
+    background-color: var(--delete-button-hover-color);
 }
 
 .list-item-button-container-div .list-item-edit-button:hover,

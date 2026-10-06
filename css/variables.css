@@ -11,10 +11,12 @@
     --primary-soft-color: #69717d;
     --button-background-color: #777d91;
     --button-hover-background-color: #898fa3;
-    --edit-button-color: #78869b;
-    --edit-button-hover-color: #8b99ae;
-    --delete-button-color: #a97882;
-    --delete-button-hover-color: #bd8994;
+    --add-button-color: #5f8f7a;
+    --add-button-hover-color: #719c87;
+    --edit-button-color: #6b83ad;
+    --edit-button-hover-color: #7e97c2;
+    --delete-button-color: #a15f6d;
+    --delete-button-hover-color: #b56f7e;
     --success-color: #91ad9d;
     --warning-color: #c0aa80;
     --error-color: #c28d96;

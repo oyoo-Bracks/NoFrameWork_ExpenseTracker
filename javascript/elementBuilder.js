@@ -17,8 +17,10 @@ export function expenseListElemItemBuilder(expenseObject) {
     divForListItems.replaceChildren(amountElem, categoryElem, descriptionElem, dateElem);
    
 
-    const editButton = elementBuilder("button", "list-item-edit-button", "Edit");
-    const deleteButton = elementBuilder("button", "list-item-delete-button", "Delete");
+    const editButton = elementBuilder("button", "list-item-edit-button", "✎ Edit");
+    editButton.title = "Edit expense";
+    const deleteButton = elementBuilder("button", "list-item-delete-button", "× Delete");
+    deleteButton.title = "Delete expense";
 
     const divForButtons = elementBuilder("div", "list-item-button-container-div", "");
     divForButtons.replaceChildren(editButton, deleteButton);
@@ -39,8 +41,10 @@ export function budgetListElemItemBuilder(budgetObject) {
         "budget-list-item-date",
         budgetObject.date.toLocaleString(dataState.locale, { dateStyle: "medium" })
     );
-    const editButton = elementBuilder("button", "budget-list-item-edit-button", "Edit");
-    const deleteButton = elementBuilder("button", "budget-list-item-delete-button", "Delete");
+    const editButton = elementBuilder("button", "budget-list-item-edit-button", "✎ Edit");
+    editButton.title = "Edit budget";
+    const deleteButton = elementBuilder("button", "budget-list-item-delete-button", "× Delete");
+    deleteButton.title = "Delete budget";
 
     const budgetListItemDiv = elementBuilder("div", "budget-list-item-container-div", "");
     budgetListItemDiv.replaceChildren(nameElem, amountElem, dateElem);
