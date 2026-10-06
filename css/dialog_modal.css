@@ -8,17 +8,21 @@
     position: fixed;
     top: 20vh;
     border-radius: 0.5rem;
-    border-color: var(--primary-color);
+    border: 1px solid var(--app-border-color);
+    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    background-color: var(--app-surface-raised-color);
 }
 
-.budget-dialog::backdrop,.expense-dialog::backdrop {
+.budget-dialog::backdrop,.expense-dialog::backdrop, .confirm-dialog::backdrop {
     background:var(--modal-backdrop-color);
 }
 
-.budget-form, .expense-form {
+.budget-form, .expense-form, .confirm-form {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
 }
 
 .expense-dialog {
@@ -29,20 +33,54 @@
     position: fixed;
     top: 20vh;
     border-radius: 0.5rem;
-    border-color: var(--modal-border-color);
+    border: 1px solid var(--app-border-color);
+    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    background-color: var(--app-surface-raised-color);
 }
 
 dialog input {
     padding: 0.5rem;
-    border: 1px solid var(--modal-border-color);
+    border: 1px solid var(--app-border-color);
     background-color: var(--app-surface-color);
     color: var(--app-text-color);
     border-radius: 0.25rem;
-    font-size: 1rem;
+    font: inherit;
+    font-size: 0.95rem;
 }
 
 dialog label {
-    font-size: .5rem;
-    font-weight: bold;
+    font-size: 0.875rem;
+    color: var(--app-muted-text-color);
+    font-weight: 600;
     margin-bottom: 0.25rem;
+}
+
+
+.confirm-dialog {
+    margin: 0 auto;
+    max-width: 32rem;
+    padding: 1rem;
+    width: calc(100% - 2rem);
+    position: fixed;
+    top: 20vh;
+    border-radius: 0.5rem;
+    border: 1px solid var(--app-border-color);
+    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    background-color: var(--app-surface-raised-color);
+}
+
+.expense-form > *, .budget-form > * {
+    width: 100%;
+}
+
+.dialog-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    width: auto;
+    margin: auto;
+}
+
+.confirm-form > .dialog-buttons {
+    width: auto;
 }

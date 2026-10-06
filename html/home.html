@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/dialog_modal.css">
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/notification.css">
+    <link rel="stylesheet" href="../css/deskTopLayout.css">
 
     <script type="module" src="../javascript/notification.js" defer></script>
 </head>
@@ -22,7 +23,7 @@
             <span class="budget-display"></span>
           
             <label class="currency-control">
-                <select name="currency" class="currency-select">
+                <select title="Select Currency" name="currency" class="currency-select">
                     <option class="currency-option" value="PHP">PHP</option>
                     <option class="currency-option" value="USD">USD</option>
                 </select>
@@ -90,13 +91,13 @@
 
 
      <dialog class="budget-dialog">
-            <form method="dialog" class="budget-form">
+            <form method="dialog" class="budget-form" >
                 <label for="budget-name">Budget Name:</label>
                 <input type="text" id="budget-name" class="input-budget-name" name="input-budget-name" 
                     placeholder="Budget name" required>
 
                 <label for="budget-amount">Budget Amount:</label>
-                <input type="number" id="budget-amount" name="input-budget" min="0" step="50" class="input-budget" 
+                <input type="number" id="budget-amount" name="input-budget" min="0" step="1" class="input-budget" 
                     placeholder="Enter budget amount" required>
 
                 <div class="dialog-buttons">
@@ -107,7 +108,7 @@
         </dialog>
 
         <dialog class="expense-dialog">
-            <form class="expense-form">
+            <form class="expense-form" method="dialog" >
                 <label for="expense-amount">Amount</label>
                 <input
                     id="expense-amount"
@@ -149,15 +150,24 @@
                     name="date"
                     type="date"
                 >
-                
-                <button type="submit" class="expense-submit-button">Save</button>
-                <button type="button" class="cancel-expense-input">Cancel</button>
+                <div class= "dialog-buttons">
+                    <button type="submit" class="expense-submit-button">Save</button>
+                    <button type="button" class="cancel-expense-input">Cancel</button>
+                </div>
             </form>
         </dialog>
 
-        <div class="notification" role="status" aria-atomic="true"
-            hidden>
-        </div>
+        <dialog class="confirm-dialog">
+            <form class="confirm-form" method="dialog">
+                <p class="confirm-message"></p>
+                <div class="dialog-buttons">
+                    <button value="confirm">Confirm</button>
+                    <button value="cancel">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+
+        <div class="notification-container" aria-live="polite"></div>
 
    
 </body>
