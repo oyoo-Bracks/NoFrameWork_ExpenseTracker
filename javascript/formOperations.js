@@ -1,5 +1,6 @@
 import { expenseDialog } from "./home.js";
 import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
+import { showNotification } from "./notification.js";
 
 // Opens the static expense dialog for adding or editing an expense.
 export function openExpenseDialog(editingExpense = null) {
@@ -37,8 +38,10 @@ export function getFormData(form, editingExpense = null) {
 
     if (editingExpense !== null) {
         updateExpenseData(editingExpense.id, newExpense);
+        showNotification("Expense updated successfully!", "success");
     } else {
         addExpenseData(newExpense);
+        showNotification("Expense added successfully!", "success");
     }
 
 }

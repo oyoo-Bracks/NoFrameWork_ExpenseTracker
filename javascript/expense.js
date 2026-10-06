@@ -28,7 +28,6 @@ export function addExpense() {
 export function addExpenseData(expenseObject) {
      if (expenseObject.amount <= 0) {
         // gonna use a proper notification system later, but for now, just an alert will do
-        showNotification("Expense amount must be a positive number greater than 0.", "error");
         return;
     }
     dataState.expenseArray.push(expenseObject);

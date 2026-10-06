@@ -16,13 +16,16 @@ export function showNotification(message, type = "info", duration = DEFAULT_DURA
         const notificationElem = document.createElement("div");
         notificationElem.className = `notification ${safeType}`;
         notificationElem.textContent = message;
-        notificationElem.dataset.notifID = activeNotifications.length + 1; // Assign a unique ID based on the current count
-        notificationContainer.append(notificationElem);
         activeNotifications.push(notificationElem);
+        notificationContainer.append(notificationElem);
+       
 
         setTimeout(() => {
-            const notification = activeNotifications.shift(); // Remove the first notification from the array
-            notification.remove();
+            activeNotifications.shift();
+            const notification = notificationContainer.firstElementChild;
+            if (notification) {
+                notification.remove();
+            }
         }, DEFAULT_DURATION_MS);
     }
 
