@@ -3,11 +3,11 @@ import {updateDisplay} from "./displayer.js";
 import { openExpenseDialog } from "./formOperations.js";
 import { showNotification } from "./notification.js";
 export class Expense {
-    constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO()) {
+    constructor(amount, category , description , date = Temporal.Now.plainDateTimeISO(), id = Number(dataState.expenseIdCounter++)) {
         this.category = capitalizeFirstLetter(String(category));
         this.description = capitalizeFirstLetter(String(description));
         this.amount = Number(amount);
-        this.id = Number(dataState.expenseIdCounter++);
+        this.id = id;
         this.date = Temporal.PlainDateTime.from(date);
     }
 }
@@ -55,6 +55,8 @@ export function editExpense(expenseId) {
 }
 
 export function updateExpenseData(expenseId, updatedExpense) {
+    console.log("updateExpenseData called for expenseId: ", expenseId);
+    console.log("updatedExpense: ", updatedExpense);
     const expenseIndex = dataState.expenseArray.findIndex(expense => expense.id === expenseId);
     if (expenseIndex !== -1) {
         dataState.expenseArray[expenseIndex] = updatedExpense;

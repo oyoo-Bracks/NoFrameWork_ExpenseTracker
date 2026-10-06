@@ -34,10 +34,15 @@ export function getFormData(form, editingExpense = null) {
     const date = dateInput
         ? Temporal.PlainDateTime.from(dateInput)
         : Temporal.Now.plainDateTimeISO();
+
+    
     const newExpense = new Expense(amount, category, description, date);
+    console.log("Editing Expense: ", editingExpense);
+    console.log("New Expense: ", newExpense);
 
     if (editingExpense !== null) {
-        updateExpenseData(editingExpense.id, newExpense);
+        const expense = new Expense(amount, category, description, date, editingExpense.id);
+        updateExpenseData(editingExpense.id, expense);
         showNotification("Expense updated successfully!", "success");
     } else {
         addExpenseData(newExpense);
