@@ -38,6 +38,7 @@ export const budgetForm = document.querySelector('.budget-form');
 export const expenseForm = document.querySelector('.expense-form');
 
 export const categoryDataList = document.querySelector('#category-datalist');
+export const themeToggleButton = document.querySelector('#theme-toggle');
 
 //logAll();
 startApp();
@@ -203,6 +204,33 @@ expenseDialog.addEventListener("submit", function(event) {
 
 //function logAll() { }
 
+// Theme functions
+function initializeTheme() {
+    const savedTheme = localStorage.getItem('expenseTrackerTheme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+}
+
+function updateThemeIcon(theme) {
+    const themeToggleIcon = themeToggleButton.querySelector('.theme-toggle-icon');
+    themeToggleIcon.textContent = theme === 'light' ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('expenseTrackerTheme', newTheme);
+    updateThemeIcon(newTheme);
+    
+    showNotification(`Theme changed to ${newTheme} mode`, 'info', 1500);
+}
+
+// Event Listeners
+
+themeToggleButton.addEventListener('click', toggleTheme);
+
 export function setLocale() {
     dataState.currency = selectCurrency.value;
 
@@ -219,6 +247,7 @@ export function setLocale() {
 }
 
 function startApp () {
+    initializeTheme();
     useInitialData();
     dataState.listToDisplay = dataState.expenseArray;
     dataState.sortingMethod = selectSortMethodButton.value;

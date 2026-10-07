@@ -25,3 +25,33 @@
     --notification-background-color: rgba(52, 55, 65, 0.938);
     --notification-text-color: #edf0ed;
 }
+
+/* Dark mode theme variables (same as default for now) */
+
+/* Light mode theme variables */
+[data-theme="light"] {
+    --app-background-color: #f5f6f5;
+    --app-surface-color: #ffffff;
+    --app-surface-raised-color: #f0f1f0;
+    --app-surface-muted-color: #e7e8e7;
+    --app-text-color: #2d3235;
+    --app-muted-text-color: #6b727a;
+    --app-border-color: #c4c7cc;
+    --primary-color: #5b6d8f;
+    --primary-soft-color: #d1dbe8;
+    --button-background-color: #e2e5ea;
+    --button-hover-background-color: #d0d4d9;
+    --add-button-color: #7da89c;
+    --add-button-hover-color: #6bb18f;
+    --edit-button-color: #6b83ad;
+    --edit-button-hover-color: #5a7aa0;
+    --delete-button-color: #b85d6f;
+    --delete-button-hover-color: #a34e62;
+    --success-color: #6a9a7f;
+    --warning-color: #b89f70;
+    --error-color: #b97a85;
+    --modal-backdrop-color: rgba(255, 255, 255, 0.8);
+    --modal-border-color: #c4c7cc;
+    --notification-background-color: rgba(255, 255, 255, 0.95);
+    --notification-text-color: #2d3235;
+}
