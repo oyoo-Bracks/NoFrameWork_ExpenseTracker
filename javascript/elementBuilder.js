@@ -119,11 +119,22 @@ export function buildSortOrderOptions() {
 export function buildCategoryOptions() {
     const options = dataState.expenseArray.map(expense => { return expense.category });
     const uniqueCategories = [...new Set(options)];
-    
+    const defaultOption1 = elementBuilder("option", "category-option", "Food");
+    const defaultOption2 = elementBuilder("option", "category-option", "Transportation");
+    const defaultOption3 = elementBuilder("option", "category-option", "Utilities");
+
+    const allOptions = [defaultOption1, defaultOption2, defaultOption3];
+
+
     const optionsToAppend = uniqueCategories.map(category => {
         const option = elementBuilder("option", "category-option", category);
         option.value = category;
         return option;
     });
-    categoryDataList.replaceChildren(...optionsToAppend);
+
+    allOptions.push(...optionsToAppend);
+    const uniqueOptions = [...new Set(allOptions.map(option => option.value))].map(value => {
+        return allOptions.find(option => option.value === value);
+    });
+    categoryDataList.replaceChildren(...uniqueOptions);
 }

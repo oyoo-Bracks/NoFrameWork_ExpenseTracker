@@ -30,6 +30,7 @@ export function getFormData(form, editingExpense = null) {
         : "No description provided";
     const amount = form.elements.amount.value.trim();
     const dateInput = form.elements.date.value.trim();
+    console.table("dateINput: ",dateInput);
     const date = dateInput
         ? Temporal.PlainDateTime.from(dateInput)
         : Temporal.Now.plainDateTimeISO();
