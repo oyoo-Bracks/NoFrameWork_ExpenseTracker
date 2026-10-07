@@ -1,6 +1,6 @@
 
 import { dataState } from "./dataState.js";
-import {selectSortMethodButton, selectSortOrderButton, selectFilterButton} from "./home.js";
+import { selectSortOrderButton, selectFilterButton, categoryDataList} from "./home.js";
 
 //creates the list element for each expense object created
 export function expenseListElemItemBuilder(expenseObject) {
@@ -114,4 +114,16 @@ export function buildSortOrderOptions() {
     selectSortOrderButton.replaceChildren(...orderOptions);
     dataState.sortingOrder = selectedOrder;
     selectSortOrderButton.value = selectedOrder;
+}
+
+export function buildCategoryOptions() {
+    const options = dataState.expenseArray.map(expense => { return expense.category });
+    const uniqueCategories = [...new Set(options)];
+    
+    const optionsToAppend = uniqueCategories.map(category => {
+        const option = elementBuilder("option", "category-option", category);
+        option.value = category;
+        return option;
+    });
+    categoryDataList.replaceChildren(...optionsToAppend);
 }

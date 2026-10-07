@@ -1,6 +1,5 @@
 import { expenseDialog } from "./home.js";
 import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
-import { showNotification } from "./notification.js";
 
 // Opens the static expense dialog for adding or editing an expense.
 export function openExpenseDialog(editingExpense = null) {

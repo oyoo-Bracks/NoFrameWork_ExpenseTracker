@@ -11,7 +11,6 @@ export const buttonAddBudget = document.querySelector('.button-add-budget');
 export const buttonAddExpense = document.querySelector('.button-add-expenses');
 export const buttonClearExpenses = document.querySelector('.button-clear-expenses');
 export const buttonClearBudget = document.querySelector('.button-clear-budget');
-export const buttonDeleteExpense = document.querySelectorAll('.list-item-delete-button');
 export const selectSortMethodButton = document.querySelector('.sort-select');
 export const selectSortOrderButton = document.querySelector('.order-select');
 export const selectFilterButton = document.querySelector('.filter-select');
@@ -37,6 +36,8 @@ export const inputBudget = document.querySelector('.input-budget');
 export const subContainer = document.querySelector('.sub-container');
 export const budgetForm = document.querySelector('.budget-form');
 export const expenseForm = document.querySelector('.expense-form');
+
+export const categoryDataList = document.querySelector('#category-datalist');
 
 //logAll();
 startApp();
@@ -202,7 +203,7 @@ expenseDialog.addEventListener("submit", function(event) {
 
 //function logAll() { }
 
-export function setLocale(locale = dataState.locale, currency = dataState.currency) {
+export function setLocale() {
     dataState.currency = selectCurrency.value;
 
     if (selectCurrency.value === "PHP") {
