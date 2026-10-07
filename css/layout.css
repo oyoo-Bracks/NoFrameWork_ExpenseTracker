@@ -435,3 +435,49 @@ span.budget-display,span.remaining-display {
 .expense-list::-webkit-scrollbar-thumb:hover {
     background-color: var(--primary-color);
 }
+
+/* Theme toggle styles */
+
+
+.theme-toggle-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--app-border-color);
+    background-color: var(--app-surface-color);
+    color: var(--app-text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle-button:hover {
+    background-color: var(--button-hover-background-color);
+    transform: scale(1.05);
+}
+
+.theme-toggle-button:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle-icon {
+    font-size: 1.2rem;
+}
+
+/* Animation for theme transition */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.app-header {
+    display: flex;
+    padding: 0.5rem;
+    justify-content: space-between;
+    background-color: var(--app-surface-raised-color);
+    border: 1px solid var(--app-border-color);
+    border-radius: var(--app-border-radius);
+    width: 100%;
+}

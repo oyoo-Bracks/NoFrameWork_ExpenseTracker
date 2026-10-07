@@ -21,8 +21,11 @@
 
     .app-header {
         grid-area: header;
-        display:block;
-        margin:auto;
+        display:grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        justify-content: center;
+        justify-items: center;
     }
 
     .summary-section {

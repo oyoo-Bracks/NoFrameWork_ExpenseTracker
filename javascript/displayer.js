@@ -5,7 +5,8 @@ import {
     budgetListElemItemBuilder,
     expenseListElemItemBuilder,
     buildFilterOptions,
-    buildSortOrderOptions
+    buildSortOrderOptions,
+    buildCategoryOptions
 } from "./elementBuilder.js";
 import { sortExpenses, filterExpenses } from "./sorting-filtering.js";
 
@@ -13,6 +14,8 @@ import { sortExpenses, filterExpenses } from "./sorting-filtering.js";
 export function updateDisplay() {
     buildSortOrderOptions();
     buildFilterOptions();
+    buildCategoryOptions();
+
     updateBudgetDisplay();
     updateBudgetListDisplay();
     updateRemainingDisplay();

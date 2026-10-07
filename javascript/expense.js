@@ -18,7 +18,6 @@ export function capitalizeFirstLetter(string) {
 
 export function addExpense() {
     if (dataState.budget <= 0) {
-        // gonna use a proper notification system later, but for now, just an alert will do
         showNotification("Please set a budget before adding expenses.", "error");
         return;
     }
@@ -27,10 +26,10 @@ export function addExpense() {
 
 export function addExpenseData(expenseObject) {
      if (expenseObject.amount <= 0) {
-        // gonna use a proper notification system later, but for now, just an alert will do
         return;
     }
     dataState.expenseArray.push(expenseObject);
+    showNotification("Expense added successfully!", "success");
 }
 
 export function clearExpenses() {
@@ -60,6 +59,7 @@ export function updateExpenseData(expenseId, updatedExpense) {
     const expenseIndex = dataState.expenseArray.findIndex(expense => expense.id === expenseId);
     if (expenseIndex !== -1) {
         dataState.expenseArray[expenseIndex] = updatedExpense;
+        showNotification("Expense updated successfully!", "success");
         updateDisplay();
     }
 }

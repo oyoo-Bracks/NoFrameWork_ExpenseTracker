@@ -13,9 +13,16 @@
     <script type="module" src="../javascript/notification.js" defer></script>
 </head>
 <body class="app-body">
+    
+    
     <div class="main-container">
         <header class="app-header">
             <h1 class="app-title">Expense Tracker</h1>
+            <div class="theme-toggle-container">
+                <button id="theme-toggle" class="theme-toggle-button" title="Toggle light/dark mode">
+                    <span class="theme-toggle-icon">☀️</span>
+                </button>
+            </div>
         </header>
 
         <section class="summary-section">
@@ -115,7 +122,7 @@
                     class="expense-amount-input"
                     name="amount"
                     type="number"
-                    min="0"
+                    min="1"
                     step="1"
                     placeholder="Expense Amount"
                     required
@@ -130,9 +137,8 @@
                     placeholder="Food, Transportation, Utilities"
                 >
                 <datalist id="category-datalist">
-                    <option value="Food"></option>
-                    <option value="Transportation"></option>
-                    <option value="Utilities"></option>
+                </datalist>
+                   
                 </datalist>
 
                 <label for="expense-description">Description</label>
@@ -148,8 +154,9 @@
                     id="expense-date"
                     class="expense-date-input"
                     name="date"
-                    type="date"
+                    type="datetime-local"
                 >
+
                 <div class= "dialog-buttons">
                     <button type="submit" class="expense-submit-button">Save</button>
                     <button type="button" class="cancel-expense-input">Cancel</button>

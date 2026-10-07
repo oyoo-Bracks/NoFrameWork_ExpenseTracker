@@ -1,6 +1,5 @@
 import { expenseDialog } from "./home.js";
 import { Expense, addExpenseData, updateExpenseData } from "./expense.js";
-import { showNotification } from "./notification.js";
 
 // Opens the static expense dialog for adding or editing an expense.
 export function openExpenseDialog(editingExpense = null) {
@@ -31,6 +30,7 @@ export function getFormData(form, editingExpense = null) {
         : "No description provided";
     const amount = form.elements.amount.value.trim();
     const dateInput = form.elements.date.value.trim();
+    console.table("dateINput: ",dateInput);
     const date = dateInput
         ? Temporal.PlainDateTime.from(dateInput)
         : Temporal.Now.plainDateTimeISO();
@@ -43,10 +43,10 @@ export function getFormData(form, editingExpense = null) {
     if (editingExpense !== null) {
         const expense = new Expense(amount, category, description, date, editingExpense.id);
         updateExpenseData(editingExpense.id, expense);
-        showNotification("Expense updated successfully!", "success");
+        
     } else {
         addExpenseData(newExpense);
-        showNotification("Expense added successfully!", "success");
+       
     }
 
 }
