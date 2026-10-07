@@ -43,10 +43,10 @@ export function getFormData(form, editingExpense = null) {
     if (editingExpense !== null) {
         const expense = new Expense(amount, category, description, date, editingExpense.id);
         updateExpenseData(editingExpense.id, expense);
-        showNotification("Expense updated successfully!", "success");
+        
     } else {
         addExpenseData(newExpense);
-        showNotification("Expense added successfully!", "success");
+       
     }
 
 }
