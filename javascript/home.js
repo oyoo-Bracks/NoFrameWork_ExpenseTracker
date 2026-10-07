@@ -4,6 +4,7 @@ import { clearExpenses, addExpense, deleteExpense, editExpense } from "./expense
 import {dataState} from "./dataState.js";
 import { closeExpenseDialog, getFormData } from "./formOperations.js";
 import { initialExpenseArray, initialBudgetArray } from "./initialData.js";
+import { showNotification } from "./notification.js";
 
 // =========================DOM Elements ==========================
 export const buttonAddBudget = document.querySelector('.button-add-budget');
@@ -57,6 +58,7 @@ budgetForm.addEventListener("submit", function(event) {
     updateDisplay();
     dialogAddBudget.close();
     delete budgetForm.dataset.editingBudgetId;
+    showNotification("Budget saved successfully!", "success");
 });
 
 buttonCancelBudget.addEventListener("click", function() {
@@ -159,8 +161,11 @@ confirmDialog.addEventListener("submit", function(event) {
 
     if (confirmDialog.dataset.action === "clear-expenses") {
         clearExpenses();
+        showNotification("All expenses cleared successfully!", "success");
+        
     } else if (confirmDialog.dataset.action === "clear-budgets") {
         clearBudget();
+        showNotification("All budgets cleared successfully!", "success");
     }
 
     delete confirmDialog.dataset.action;

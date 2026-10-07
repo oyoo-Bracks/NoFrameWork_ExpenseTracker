@@ -10,6 +10,11 @@
 }
 
 .notification {
+    --notification-accent-color: var(--primary-color);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.5rem;
     padding: 0.8rem 1rem;
     border: 1px solid var(--app-border-color);
     border-left: 0.35rem solid var(--notification-accent-color);
@@ -20,6 +25,79 @@
     font-weight: 600;
     line-height: 1.4;
     overflow-wrap: anywhere;
+    overflow: hidden;
+    animation: notification-enter 220ms ease-out;
+}
+
+.notification-close {
+    padding: 0 0.35rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+.notification-close:hover {
+    opacity: 1;
+    transform: none;
+    background-color: var(--app-surface-muted-color);
+}
+
+@keyframes notification-enter {
+    from {
+        opacity: 0;
+        transform: translateX(0.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.notification.leaving {
+    opacity: 0;
+    transform: translateX(0.75rem);
+}
+
+.notification.leaving.collapsing {
+    height: 0 !important;
+    min-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    opacity: 0;
+    transform: translateX(0.75rem);
+    transition:
+        height 280ms ease,
+        margin 280ms ease,
+        padding 280ms ease,
+        border-width 280ms ease,
+        opacity 200ms ease,
+        transform 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notification {
+        animation: none;
+    }
+
+    .notification.leaving,
+    .notification.leaving.collapsing {
+        height: auto;
+        margin: 0;
+        padding: 0.8rem 1rem;
+        border-top-width: 1px;
+        border-bottom-width: 1px;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 .notification.info {
