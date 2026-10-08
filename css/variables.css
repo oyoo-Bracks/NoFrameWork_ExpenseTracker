@@ -1,167 +1,171 @@
 :root {
-    /* Global styles */
-    --body-bg-color: #1a1a1f;
-    --section-border-radius: .3rem;
-    --section-border-style: solid;
-    --section-border-width: 0.15rem;
-    
-    /* Surface and background colors */
+    /* Shared palette */
+    --body-bg-color: #f3f5f2;
     --app-surface-color: #ffffff;
-    --app-surface-raised-color: #f8f9fa;
-    --app-surface-muted-color: #f0f4f8;
-    --app-background-color: var(--body-bg-color);
-    
-    /* Text colors */
-    --app-text-color: #2c3e50;
-    --app-muted-text-color: #85929e;
-    --app-text-on-primary: #ffffff;
-    
-    /* Border colors */
-    --app-border-color: #d0b8b8;
-    
-    /* Primary and accent colors */
-    --primary-color: #be3144;
-    --primary-soft-color: rgba(190, 49, 68, 0.1);
-    --button-hover-background-color: #bd6f7a;
-    
-    /* Notification colors */
-    --notification-text-color: #2c3e50;
-    --notification-background-color: #ffffff;
-    --success-color: #2ecc71;
-    --warning-color: #f39c12;
-    --error-color: #e74c3c;
-    --notification-accent-color: var(--primary-color);
-    
-    /* Modal backdrop */
-    --modal-backdrop-color: rgba(44, 62, 80, 0.7);
-}
+    --app-surface-raised-color: #ffffff;
+    --app-surface-muted-color: #f5f7f4;
+    --app-options-background-color: #ffffff;
+    --app-text-color: #26352e;
+    --app-muted-text-color: #64736a;
+    --app-border-color: #d8e1da;
+    --primary-color: #34785b;
+    --success-color: #2f855a;
+    --warning-color: #b7791f;
+    --error-color: #c0564b;
+    --app-font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    --app-font-family-rounded: "Trebuchet MS", "Aptos", "Segoe UI", sans-serif;
+    --card-heading-color: #315c49;
+    --card-muted-text-color: #6b7d72;
+    --card-highlight-bg-color: #f7fbf8;
+    --card-highlight-border-color: #d9e8dd;
+    --card-category-bg-color: #e9f3ec;
+    --card-category-text-color: #37664d;
+    --budget-name-bg-color: #eaf4ed;
+    --budget-name-border-color: #cfe2d4;
+    --expense-description-bg-color: #fbf5f5;
+    --expense-description-border-color: #eddddd;
+    --expense-date-bg-color: #f8eeee;
+    --section-border-radius: 0.75rem;
+    --section-border-style: solid;
+    --section-border-width: 1px;
 
-
-:root {
-    /* Main container styles */
-    --main-container-bg-color: #35383d;
-    --main-container-border-radius: 0.3rem;
-    --main-container-border: 2px solid #85929e;
-    --main-container-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    /* Main container */
+    --main-container-bg-color: #e9eee9;
+    --main-container-border-radius: 1rem;
+    --main-container-border: 1px solid #dce5dd;
+    --main-container-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.644);
     --main-container-padding: 1rem;
     --main-container-gap: 1rem;
-}
 
-:root {
-    /* Header styles */
-    --app-header-bg-color: #494a55;
-    --app-header-border: var(--section-border-width) var(--section-border-style) #5c656d;
-    --app-header-border-radius: var(--section-border-radius);
-    --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --app-header-padding: 0.5rem;
+    /* Header */
+    --app-header-bg-color: #485f55b0;
+    --app-header-border: 1px solid #285c45;
+    --app-header-border-radius: 0.75rem;
+    --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0);
+    --app-header-padding: 0.85rem 1rem;
     --app-header-gap: 0.5rem;
     --app-header-font-size: 1.5rem;
     --app-header-font-weight: 600;
-    --app-header-text-color: #f5f5f5;
-    --app-header-text-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.5);
-}
+    --app-header-text-color: #d5e6e5;
+    --app-header-text-shadow: none;
 
-:root {
-    /* Summary section styles */
-    --summary-section-bg-color: #626971;
-    --summary-section-border: var(--section-border-width) var(--section-border-style) #242329;
-    --summary-section-border-radius: var(--section-border-radius);
+    /* Summary */
+    --summary-section-bg-color: #ffffff;
+    --summary-section-border: 1px solid #dce5dd;
+    --summary-section-border-radius: 0.75rem;
     --summary-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --summary-section-padding: 0.5rem;
-    --summary-section-gap: 0.5rem;
-}
+    --summary-section-padding: 0.85rem 1rem;
+    --summary-section-gap: 0.75rem;
 
-:root {
-    /* Budgets section styles */
-    --budgets-section-bg-color: #2b2b31;
-    --budgets-section-border: var(--section-border-width) var(--section-border-style) #787b7e;
-    --budgets-section-border-radius: var(--section-border-radius);
+    /* Budgets */
+    --budgets-section-bg-color: #ffffff;
+    --budgets-section-border: 1px solid #dce5dd;
+    --budgets-section-border-radius: 0.75rem;
     --budgets-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --budgets-section-padding: 0.5rem;
-    --budgets-section-gap: 0.5rem;
-}
+    --budgets-section-padding: 0.85rem;
+    --budgets-section-gap: 0.65rem;
+    --budget-container-bg-color: #f5f7f4;
+    --budget-container-border: 1px solid #e0e7e1;
+    --budget-container-border-radius: 0.65rem;
+    --budget-container-padding: 0.5rem;
+    --budget-container-gap: 0.5rem;
 
-:root {
-    /* Expenses section styles */
-    --expenses-section-bg-color: #2b2b31;
-    --expenses-section-border: var(--section-border-width) var(--section-border-style) #787b7e;
-    --expenses-section-border-radius: var(--section-border-radius);
+    /* Expenses */
+    --expenses-section-bg-color: #ffffff;
+    --expenses-section-border: 1px solid #dce5dd;
+    --expenses-section-border-radius: 0.75rem;
     --expenses-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --expenses-section-padding: 0.5rem;
+    --expenses-section-padding: 0.85rem;
     --expenses-section-gap: 0.7rem;
+    --expenses-container-bg-color: #f5f7f4;
+    --expense-container-border: 1px solid #e0e7e1;
+    --expense-container-border-radius: 0.65rem;
+    --expense-container-padding: 0.5rem;
+    --expense-container-gap: 0.5rem;
+    --expense-filters-text-color: #52635a;
+
+    /* Cards */
+    --budget-card-bg-color: #def1e4;
+    --budget-card-border: 1px solid #97aa99;
+    --budget-card-border-radius: 0.65rem;
+    --budget-card-box-shadow: 0 1rem 3rem rgba(79, 133, 108, 0.212);
+    --budget-card-padding: 0.6rem;
+    --budget-card-hover-bg-color: #f4f8f4;
+    --budget-data-container-bg-color: #a4bebd;
+
+    --expense-card-bg-color: #f3e5e5;
+    --expense-card-border: 1px solid #c593a8;
+    --expense-card-border-radius: 0.65rem;
+    --expense-card-box-shadow: 0 1rem 3rem rgba(73, 32, 41, 0.144);
+    --expense-card-padding: 0.6rem;
+    --expense-card-gap: 0.5rem;
+    --expense-card-hover-bg-color: #f4f8f4;
+    --expense-data-container-bg-color: #e0c7c9;
+    --budget-card-gap: 0.5rem;
+
+    /* Data fields */
+    --list-data-padding: 0.4rem;
+    --list-data-border-radius: 0.4rem;
+    --list-data-border: 1px solid #e7ece8;
+    --list-data-border-border: var(--list-data-border);
+    --list-data-bg-color: #f7f9f7;
+    --list-data-text-color: #34463b;
+    --list-data-font-size: 0.95rem;
+    --list-data-font-weight: 500;
+
+    /* Buttons */
+    --button-background-color: #e9efe9;
+    --add-button-color: #34785b;
+    --add-button-text-color: #ffffff;
+    --add-button-hover-color: #286448;
+    --edit-button-color: #cce6df;
+    --edit-button-text-color: #315c43;
+    --edit-buton-border: 1px solid rgb(101, 131, 136);
+    --edit-button-hover-color: #d8e7db;
+    --delete-button-color: #b84d46;
+    --delete-button-bg-color: #bb6963;
+    --delete-button-text-color: #ffffff;
+    --delete-button-border: 1px solid #b84d46;
+    --delete-button-hover-color: #9f3e38;
+    --clear-button-bg-color: #f4e8e6;
+    --clear-button-text-color: #99443d;
+    --clear-button-hover-color: #eed9d6;
+    --list-item-button-border: 1px solid transparent;
+
+    /* Notifications */
+    --notification-text-color: #26352e;
+    --notification-background-color: #ffffff;
+    --notification-accent-color: var(--primary-color);
+
+    /* Dialogs and form controls */
+    --modal-border-color: #d4dfd6;
+    --modal-background-color: #ffffff;
+    --modal-text-color: #26352e;
+    --modal-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --modal-border-radius: 0.75rem;
+    --modal-padding: 1rem;
+    --modal-gap: 0.5rem;
+    --modal-backdrop-color: rgba(27, 41, 32, 0.48);
+    --form-input-border-color: #cbd8ce;
+    --form-input-background-color: #f8faf8;
+    --form-input-text-color: #26352e;
+    --form-input-border-radius: 0.4rem;
+    --form-input-padding: 0.5rem;
+    --form-input-gap: 0.5rem;
+
+    /* Filters and scrollbars */
+    --filter-sort-bg-color: #ffffff;
+    --filter-sort-border: 1px solid #dce5dd;
+    --filter-sort-border-radius: 0.65rem;
+    --filter-sort-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --filter-sort-padding: 0.5rem;
+    --filter-sort-gap: 0.5rem;
+    --scrollbar-width: 0.5rem;
+    --scrollbar-track-color: #edf1ed;
+    --scrollbar-thumb-color: #b8c8bc;
+    --scrollbar-thumb-hover-color: #91a797;
+    --scrollbar-thumb-border: 1px solid #edf1ed;
+    --scrollbar-thumb-border-radius: 0.25rem;
+    --scrollbar-track-border-radius: 0.25rem;
+    --scrollbar-padding: 0.25rem;
 }
-
-:root {
-    --budget-card-bg-color: #6b7a8c;
-    --budget-card-border: var(--section-border-width) var(--section-border-style) #2c3e50;
-    --budget-card-border-radius: var(--section-border-radius);
-    --budget-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --budget-card-padding: 0.5rem;
-}
-
-:root {
-    --expense-card-bg-color: #d0b8b8;
-    --expense-card-border: var(--section-border-width) var(--section-border-style) #2c3e50;
-    --expense-card-border-radius: var(--section-border-radius);
-    --expense-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --expense-card-padding: 0.5rem;
-}
-
-
-:root {
-    /* Dark mode theme variables */
-    --app-background-color: var(--body-bg-color);
-    --app-surface-color: var(--app-surface-color);
-    --app-surface-raised-color: var(--app-surface-raised-color);
-    --app-surface-muted-color: var(--app-surface-muted-color);
-    --app-border-radius: 0.7rem;
-    --app-text-color: var(--app-text-color);
-    --app-muted-text-color: var(--app-muted-text-color);
-    --app-border-color: var(--app-border-color);
-    --primary-color: var(--primary-color);
-    --primary-soft-color: var(--primary-soft-color);
-    --button-background-color: var(--button-hover-background-color);
-    --button-hover-background-color: var(--button-hover-background-color);
-    --add-button-color: var(--button-hover-background-color);
-    --add-button-hover-color: var(--button-hover-background-color);
-    --edit-button-color: var(--button-hover-background-color);
-    --edit-button-hover-color: var(--button-hover-background-color);
-    --delete-button-color: var(--button-hover-background-color);
-    --delete-button-hover-color: var(--button-hover-background-color);
-    --success-color: var(--success-color);
-    --warning-color: var(--warning-color);
-    --error-color: var(--error-color);
-    --modal-backdrop-color: var(--modal-backdrop-color);
-    --modal-border-color: var(--app-border-color);
-    --notification-background-color: var(--notification-background-color);
-    --notification-text-color: var(--notification-text-color);
-}
-:root {
-    --app-background-color: #3f4348;
-    --app-surface-color: #4b5056;
-    --app-surface-raised-color: #555b62;
-    --app-surface-muted-color: #626971;
-    --app-border-radius: 0.7rem;
-    --app-text-color: #e3e5e3;
-    --app-muted-text-color: #b7bcc0;
-    --app-border-color: #737a80;
-    --primary-color: #a4a8bd;
-    --primary-soft-color: #69717d;
-    --button-background-color: #777d91;
-    --button-hover-background-color: #898fa3;
-    --add-button-color: #5f858f;
-    --add-button-hover-color: #719c87;
-    --edit-button-color: #3e3f4e;
-    --edit-button-hover-color: #7e97c2;
-    --delete-button-color: #a3707b;
-    --delete-button-hover-color: #b56f7e;
-    --success-color: #91ad9d;
-    --warning-color: #c0aa80;
-    --error-color: #c28d96;
-    --modal-backdrop-color: rgba(24, 27, 30, 0.62);
-    --modal-border-color: #737a80;
-    --notification-background-color: rgba(52, 55, 65, 0.938);
-    --notification-text-color: #edf0ed;
-}
-
-
