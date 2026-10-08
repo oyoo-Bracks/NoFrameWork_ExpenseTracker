@@ -29,6 +29,7 @@ body.app-body {
    
 }
 
+/* header section */
 .app-header {
     display: flex;
     justify-content: space-between;
@@ -43,6 +44,7 @@ body.app-body {
     
 }
 
+/* summary section */
 .summary-section {
     display: grid;
     grid-template-columns: max-content 1fr max-content;
@@ -56,6 +58,7 @@ body.app-body {
     gap: var(--summary-section-gap);
 }
 
+/* budgets section */
 .budgets-section {
     display: flex;
     flex-direction: column;
@@ -67,6 +70,7 @@ body.app-body {
     background-color: var(--budgets-section-bg-color);
 }
 
+/* expenses section */
 .expenses-section {
     display: flex;
     flex: 1;
@@ -92,34 +96,41 @@ body.app-body {
     height: 100%;
 }
 
+/* list items */
 li {
     list-style-position: inside;
     list-style-type: none;
 }
 
+/* expense title container */
 .expense-title-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+/* sort container */
 .sort-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
+/* filter container */
 .filter-container {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
 }
+/* expense filters contains both sort and filter select elements */
 .expense-filters {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     color: var(--expense-filters-text-color);
 }
+
+/* budget header container, contains header and add and clear budgets buttons */
 .budget-header-container {
     display: flex;
     justify-content:space-between;
@@ -127,17 +138,7 @@ li {
     gap: 0.5rem;
 }
 
-
-
-.budget-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 100%;
-}
-
-
-
+/* expense card*/
 .list-container {
     display: grid;
     grid-template-columns: 1fr max-content; 
@@ -150,6 +151,7 @@ li {
     align-items: center;
 }
 
+/* contains the actual expense list data without the buttons */
 .list-item-container-div {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -162,6 +164,7 @@ li {
     gap: 0.3rem;
 }
 
+/* actual expense list data on span elements*/
 .list-item-container-div > span {
     display: flex;
     align-items: center;
@@ -171,79 +174,87 @@ li {
     height: 100%;
 }
 
+/* makes the amount text wrap anywhere useful when the content is too long */
 span.list-item-amount, span.budget-list-item-amount {
     overflow-wrap: anywhere;
 }
 
+/* contains expense edit and delete buttons */
 .list-item-button-container-div {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
     padding: 0.2rem;
-    
 }
 
+/*styles the expense list edit and delete buttons*/
 .list-item-button-container-div button {
     padding: 0.2rem;
     border-radius: 0.5rem;
-    border: 0;
-    background-color: var(--button-background-color);
-    color: var(--app-text-color);
+    border: var(--list-item-button-border);
     cursor: pointer;
     width: 100%;
-
 }
 
+/*all edit buttons */
 .list-item-button-container-div .list-item-edit-button,
 .budget-list-item-button-container-div .budget-list-item-edit-button {
     background-color: var(--edit-button-color);
-    color: #f2f4f6;
+    color: var(--edit-button-text-color);
 }
 
+/* all delete buttons*/
 .list-item-button-container-div .list-item-delete-button,
 .budget-list-item-button-container-div .budget-list-item-delete-button {
-    background-color: var(--delete-button-color);
-    color: #f9eef0;
+    background-color: var(--delete-button-bg-color);
+    color: var(--delete-button-text-color);
 }
 
+/* budget and expense add buttons */
 .button-add-budget,
 .button-add-expenses {
     background-color: var(--add-button-color);
-    color: #eef5f1;
+    color: var(--add-button-text-color);
 }
 
+/* budget and expense clear buttons */
 .button-clear-budget,
 .button-clear-expenses {
-    background-color: var(--delete-button-color);
-    color: #f9eef0;
+    background-color: var(--clear-button-bg-color);
+    color: var(--clear-button-text-color);
 }
 
+/* hover effects for budget/expense add buttons */
 .button-add-budget:hover,
 .button-add-expenses:hover {
     background-color: var(--add-button-hover-color);
 }
 
+/* hover effects for budget/expense clear buttons */
 .button-clear-budget:hover,
 .button-clear-expenses:hover {
-    background-color: var(--delete-button-hover-color);
+    background-color: var(--clear-button-hover-color);
 }
 
+/* hover effects for budget/expense edit buttons */
 .list-item-button-container-div .list-item-edit-button:hover,
 .budget-list-item-button-container-div .budget-list-item-edit-button:hover {
     background-color: var(--edit-button-hover-color);
 }
 
+/* hover effects for budget/expense delete buttons */
 .list-item-button-container-div .list-item-delete-button:hover,
 .budget-list-item-button-container-div .budget-list-item-delete-button:hover {
     background-color: var(--delete-button-hover-color);
 }
 
+/* hover effects for all buttons */
 button:hover {
-    background-color: var(--button-hover-background-color);
     transform: translateY(-1px);
 }
 
+/* focus outline for buttons/select/input elements*/
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
@@ -251,6 +262,8 @@ input:focus-visible {
     outline-offset: 2px;
 }
 
+
+/* ul element containing expense list cards */
 ul.expense-list {
     display: flex;
     flex-direction: column;
@@ -261,8 +274,7 @@ ul.expense-list {
     min-height: 0;
 }
 
-
-
+/* styles all the select elements*/
 select {
     padding: 0.1rem;
     border-radius: 0.5rem;
@@ -279,12 +291,14 @@ select {
     width: max-content;
 }
 
+/* styles all the option elements*/
 option {
     background-color: var(--app-options-background-color);
     border: 1px solid var(--app-border-color);
     color: var(--app-text-color);
 }
 
+/* styles all button elements*/
 button {
     padding: 0.2rem;
     border-radius: 0.5rem;
@@ -295,23 +309,9 @@ button {
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
-    transition: background-color 150ms ease, transform 150ms ease;
 }
 
-h1, h2, h3, h4 {
-    color: var(--app-text-color);
-    letter-spacing: -0.02em;
-}
-
-h1 {
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-weight: 650;
-}
-
-h3, h4 {
-    font-weight: 600;
-}
-
+/* budget card, contains budget data and edit/delete buttons */
 .budget-list-item {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
@@ -325,8 +325,8 @@ h3, h4 {
     justify-items: center;
 }
 
-/*budget list container */
-.budget-list {
+/*ul element containing budget list cards */
+ul.budget-list {
     display: flex;
     flex-direction: column;
     max-height: 11rem;
@@ -339,12 +339,14 @@ h3, h4 {
     padding: var(--budget-container-padding);
 }
 
+/* contains the budget edit and delete buttons */
 .budget-list-item-button-container-div {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
 }
 
+/* contains the actual budget data without buttons */
 .budget-list-item-container-div {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -359,6 +361,7 @@ h3, h4 {
     width: 100%;
 }
 
+/* styles the actual budget list data on span elements, structural*/
 .budget-list-item-container-div > span {
     display: flex;
     align-items: center;
@@ -368,23 +371,14 @@ h3, h4 {
     height: 100%;
 }
 
+/* styles the budget name in the grid layout*/
 span.budget-list-item-name {
     grid-column: 1 /3;
     grid-row: 1 ;
 }
 
-div.summary-item.remaining-summary {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.2rem;
-}
-
-
-
-
- 
-span.budget-display,span.remaining-display {
+/* styles the budget and remaining label*/
+span.budget-display, span.remaining-display {
     padding: 0.2rem;
     border-radius: 0.5rem;
     background-color: var(--app-surface-muted-color);
@@ -395,47 +389,49 @@ span.budget-display,span.remaining-display {
     word-break: break-word;
 }
 
+/* hover effects for budget and expense cards */
 .budget-list-item:hover,
 .list-container:hover {
     background-color: var(--budget-card-hover-bg-color);
 }
 
-.budget-list-item-name,
-.budget-list-item-amount,
-.budget-list-item-date,
-.list-item-category,
-.list-item-description,
-.list-item-amount,
-.list-item-date {
+
+/* styles the budget and expense list item data, global styling */
+span.budget-list-item-name,
+span.budget-list-item-amount,
+span.budget-list-item-date,
+span.list-item-category,
+span.list-item-description,
+span.list-item-amount,
+span.list-item-date {
     overflow-wrap: break-word;
     min-width: 0;
     width: 100%;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.4rem;
-    border: 1px solid var(--app-border-color);
-    background-color: var(--app-surface-raised-color);
-    color: var(--app-text-color);
-    font-size: 0.85rem;
+    padding: var(--list-data-padding);
+    border-radius: var(--list-data-border-radius);
+    border:var(--list-data-border-border);
+    background-color: var(--list-data-bg-color);
+    color: var(--list-data-text-color);
+    font-size: var(--list-data-font-size);
+    font-weight: var(--list-data-font-weight);
+
 }
 
+/*styles the budget and expense list item amount for emphasis */
 .list-item-amount,
 .budget-list-item-amount {
     font-weight: 700;
     background-color: var(--app-surface-color);
 }
 
-.list-item-category,
-.budget-list-item-name {
-    font-weight: 600;
-}
-
+/* styles the budget and expense list item date and description for muted text */
 .list-item-date,
 .budget-list-item-date,
 .list-item-description {
-    color: var(--app-muted-text-color);
-    font-size: 0.8rem;
+    
 }
 
+/* styles the scrollbar for budget and expense lists, using webkit pseudo elements */
 .budget-list::-webkit-scrollbar,
 .expense-list::-webkit-scrollbar {
     width: var(--scrollbar-width);
@@ -462,6 +458,7 @@ span.budget-display,span.remaining-display {
     background-color: var(--scrollbar-thumb-hover-color);
 }
 
+/* styles the disabled buttons, used for add and clear buttons when there are no budgets or expenses */
 .disabled-button {
     opacity: 0.5;
     cursor: not-allowed;
