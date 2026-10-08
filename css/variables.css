@@ -49,7 +49,7 @@
 
 :root {
     /* Header styles */
-    --app-header-bg-color: #232433;
+    --app-header-bg-color: #494a55;
     --app-header-border: var(--section-border-width) var(--section-border-style) #5c656d;
     --app-header-border-radius: var(--section-border-radius);
     --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
