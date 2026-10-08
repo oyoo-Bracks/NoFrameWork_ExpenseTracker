@@ -424,13 +424,6 @@ span.list-item-date {
     background-color: var(--app-surface-color);
 }
 
-/* styles the budget and expense list item date and description for muted text */
-.list-item-date,
-.budget-list-item-date,
-.list-item-description {
-    
-}
-
 /* styles the scrollbar for budget and expense lists, using webkit pseudo elements */
 .budget-list::-webkit-scrollbar,
 .expense-list::-webkit-scrollbar {
