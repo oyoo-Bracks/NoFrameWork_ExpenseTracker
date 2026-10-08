@@ -13,10 +13,34 @@
 .fourth-color { 
 	background: #be3144; 
 }
+/* Expanded color palette */
+.fifth-color {
+	background: #6b7a8c;
+}
+
+.sixth-color {
+	background: #d0b8b8;
+}
+
+.seventh-color {
+	background: #2c3e50;
+}
+
+.eighth-color {
+	background: #f0f4f8;
+}
+
+.ninth-color {
+	background: #85929e;
+}
+
+.tenth-color {
+	background: #e85d6e;
+}
 
 :root {
     /* Global styles */
-    --body-bg-color: #161b20;
+    --body-bg-color: #2c3e50;
     --section-border-radius: .3rem;
     --section-border-style: solid;
     --section-border-width: 0.15rem;
@@ -27,7 +51,7 @@
     /* Main container styles */
     --main-container-bg-color: #3a4750;
     --main-container-border-radius: 0.3rem;
-    --main-container-border: 2px solid #8e939b;
+    --main-container-border: 2px solid #85929e;
     --main-container-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
     --main-container-padding: 1rem;
     --main-container-gap: 1rem;
@@ -35,8 +59,8 @@
 
 :root {
     /* Header styles */
-    --app-header-bg-color: #6f7579;
-    --app-header-border: var(--section-border-width) var(--section-border-style) #252329;
+    --app-header-bg-color: #6b7a8c;
+    --app-header-border: var(--section-border-width) var(--section-border-style) #2c3e50;
     --app-header-border-radius: var(--section-border-radius);
     --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
     --app-header-padding: 0.5rem;
@@ -49,8 +73,8 @@
 
 :root {
     /* Summary section styles */
-    --summary-section-bg-color: #bd6f7a;
-    --summary-section-border: var(--section-border-width) var(--section-border-style) #667057;
+    --summary-section-bg-color: #e85d6e;
+    --summary-section-border: var(--section-border-width) var(--section-border-style) #d0b8b8;
     --summary-section-border-radius: var(--section-border-radius);
     --summary-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
     --summary-section-padding: 0.5rem;
@@ -60,7 +84,7 @@
 :root {
     /* Budgets section styles */
     --budgets-section-bg-color: #303841;
-    --budgets-section-border: var(--section-border-width) var(--section-border-style) #2f312c;
+    --budgets-section-border: var(--section-border-width) var(--section-border-style) #2c3e50;
     --budgets-section-border-radius: var(--section-border-radius);
     --budgets-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
     --budgets-section-padding: 0.5rem;
@@ -70,11 +94,27 @@
 :root {
     /* Expenses section styles */
     --expenses-section-bg-color: #303841;
-    --expenses-section-border: var(--section-border-width) var(--section-border-style) #667057;
+    --expenses-section-border: var(--section-border-width) var(--section-border-style) #2c3e50;
     --expenses-section-border-radius: var(--section-border-radius);
     --expenses-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
     --expenses-section-padding: 0.5rem;
     --expenses-section-gap: 0.7rem;
+}
+
+:root {
+    --budget-card-bg-color: #6b7a8c;
+    --budget-card-border: var(--section-border-width) var(--section-border-style) #2c3e50;
+    --budget-card-border-radius: var(--section-border-radius);
+    --budget-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --budget-card-padding: 0.5rem;
+}
+
+:root {
+    --expense-card-bg-color: #d0b8b8;
+    --expense-card-border: var(--section-border-width) var(--section-border-style) #2c3e50;
+    --expense-card-border-radius: var(--section-border-radius);
+    --expense-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --expense-card-padding: 0.5rem;
 }
 
 
