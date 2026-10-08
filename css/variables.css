@@ -1,170 +1,153 @@
 :root {
-    /* Global styles */
-    --body-bg-color: #222631;
-    --section-border-radius: .3rem;
+    /* Shared palette */
+    --body-bg-color: #f3f5f2;
+    --app-surface-color: #ffffff;
+    --app-surface-raised-color: #ffffff;
+    --app-surface-muted-color: #f5f7f4;
+    --app-options-background-color: #ffffff;
+    --app-text-color: #26352e;
+    --app-muted-text-color: #64736a;
+    --app-border-color: #d8e1da;
+    --primary-color: #34785b;
+    --success-color: #2f855a;
+    --warning-color: #b7791f;
+    --error-color: #c0564b;
+    --section-border-radius: 0.75rem;
     --section-border-style: solid;
-    --section-border-width: 0.15rem;
-    
-}
+    --section-border-width: 1px;
 
-
-:root {
-    /* Main container styles */
-    --main-container-bg-color: #51525a70;
-    --main-container-border-radius: 0.3rem;
-    --main-container-border: 2px solid black;
+    /* Main container */
+    --main-container-bg-color: #e9eee9;
+    --main-container-border-radius: 1rem;
+    --main-container-border: 1px solid #dce5dd;
     --main-container-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
     --main-container-padding: 1rem;
     --main-container-gap: 1rem;
-}
 
-:root {
-    /* Header styles */
-    --app-header-bg-color: #6dca89;
-    --app-header-border: var(--section-border-width) var(--section-border-style) black;
-    --app-header-border-radius: var(--section-border-radius);
+    /* Header */
+    --app-header-bg-color: #285c45;
+    --app-header-border: 1px solid #285c45;
+    --app-header-border-radius: 0.75rem;
     --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --app-header-padding: 0.5rem;
+    --app-header-padding: 0.85rem 1rem;
     --app-header-gap: 0.5rem;
     --app-header-font-size: 1.5rem;
     --app-header-font-weight: 600;
-    --app-header-text-color: #f5f5f5;
-    --app-header-text-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.5);
-}
+    --app-header-text-color: #f7fbf8;
+    --app-header-text-shadow: none;
 
-:root {
-    /* Summary section styles */
+    /* Summary */
     --summary-section-bg-color: #ffffff;
-    --summary-section-border: var(--section-border-width) var(--section-border-style) #000000;
-    --summary-section-border-radius: var(--section-border-radius);
+    --summary-section-border: 1px solid #dce5dd;
+    --summary-section-border-radius: 0.75rem;
     --summary-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --summary-section-padding: 0.5rem;
-    --summary-section-gap: 0.5rem;
-}
+    --summary-section-padding: 0.85rem 1rem;
+    --summary-section-gap: 0.75rem;
 
-:root {
-    /* Budgets section styles */
+    /* Budgets */
     --budgets-section-bg-color: #ffffff;
-    --budgets-section-border: var(--section-border-width) var(--section-border-style) #000000;
-    --budgets-section-border-radius: var(--section-border-radius);
+    --budgets-section-border: 1px solid #dce5dd;
+    --budgets-section-border-radius: 0.75rem;
     --budgets-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --budgets-section-padding: 0.5rem;
-    --budgets-section-gap: 0.5rem;
+    --budgets-section-padding: 0.85rem;
+    --budgets-section-gap: 0.65rem;
+    --budget-container-bg-color: #f5f7f4;
+    --budget-container-border: 1px solid #e0e7e1;
+    --budget-container-border-radius: 0.65rem;
+    --budget-container-padding: 0.5rem;
+    --budget-container-gap: 0.5rem;
 
-    --budget-container-bg-color: #d60808;
-    --budget-container-border: 1px solid #000000;
-    --budget-container-border-radius: 0.3rem;
-    --budget-container-padding: 0.3rem;
-    --budget-container-gap: .3rem;
-}
-
-:root {
-    /* Expenses section styles */
+    /* Expenses */
     --expenses-section-bg-color: #ffffff;
-    --expenses-section-border: var(--section-border-width) var(--section-border-style) #000000;
-    --expenses-section-border-radius: var(--section-border-radius);
+    --expenses-section-border: 1px solid #dce5dd;
+    --expenses-section-border-radius: 0.75rem;
     --expenses-section-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --expenses-section-padding: 0.5rem;
+    --expenses-section-padding: 0.85rem;
     --expenses-section-gap: 0.7rem;
-
-    --expense-container-bg-color: #ffffff;
-    --expense-container-border: 1px solid #000000;
-    --expense-container-border-radius: 0.3rem;
+    --expenses-container-bg-color: #f5f7f4;
+    --expense-container-border: 1px solid #e0e7e1;
+    --expense-container-border-radius: 0.65rem;
     --expense-container-padding: 0.5rem;
     --expense-container-gap: 0.5rem;
-}
+    --expense-filters-text-color: #52635a;
 
-:root {
-     /* budget Card styles */
-    --budget-card-bg-color: white;
-    --budget-card-border: var(--section-border-width) var(--section-border-style) black;
-    --budget-card-border-radius: var(--section-border-radius);
+    /* Cards */
+    --budget-card-bg-color: #ffffff;
+    --budget-card-border: 1px solid #dce5dd;
+    --budget-card-border-radius: 0.65rem;
     --budget-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --budget-card-padding: 0.5rem;
-    --budget-card-hover-bg-color: #f5f5f5;
-}
-
-:root {
-     /* Expenses card styles */
-    --expense-card-bg-color: white;
-    --expense-card-border: var(--section-border-width) var(--section-border-style) black;
-    --expense-card-border-radius: var(--section-border-radius);
+    --budget-card-padding: 0.6rem;
+    --budget-card-hover-bg-color: #f4f8f4;
+    --expense-card-bg-color: #ffffff;
+    --expense-card-border: 1px solid #dce5dd;
+    --expense-card-border-radius: 0.65rem;
     --expense-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --expense-card-padding: 0.5rem;
-    --expense-card-hover-bg-color: #f5f5f5;
-}
+    --expense-card-padding: 0.6rem;
+    --expense-card-gap: 0.5rem;
+    --expense-card-hover-bg-color: #f4f8f4;
+    --budget-card-gap: 0.5rem;
 
-:root {
+    /* Data fields */
+    --list-data-padding: 0.4rem;
+    --list-data-border-radius: 0.4rem;
+    --list-data-border: 1px solid #e7ece8;
+    --list-data-border-border: var(--list-data-border);
+    --list-data-bg-color: #f7f9f7;
+    --list-data-text-color: #34463b;
+    --list-data-font-size: 0.95rem;
+    --list-data-font-weight: 500;
 
-    /* button styles */
-    --add-button-color: #5f858f;
-    --add-button-hover-color: #719c87;
+    /* Buttons */
+    --button-background-color: #e9efe9;
+    --add-button-color: #34785b;
+    --add-button-text-color: #ffffff;
+    --add-button-hover-color: #286448;
+    --edit-button-color: #e8efe9;
+    --edit-button-text-color: #315c43;
+    --edit-button-hover-color: #d8e7db;
+    --delete-button-color: #b84d46;
+    --delete-button-bg-color: #b84d46;
+    --delete-button-text-color: #ffffff;
+    --delete-button-hover-color: #9f3e38;
+    --clear-button-bg-color: #f4e8e6;
+    --clear-button-text-color: #99443d;
+    --clear-button-hover-color: #eed9d6;
+    --list-item-button-border: 1px solid transparent;
 
-    --edit-button-color: #3e3f4e;
-    --edit-button-hover-color: #7e97c2;
-
-    --delete-button-color: #a3707b;
-    --delete-button-hover-color: #b56f7e;
-
-    --success-color: #91ad9d;
-    --warning-color: #c0aa80;
-    --error-color: #c28d96;
-}
-
-:root {
-    /* Notification colors */
-    --notification-text-color: #2c3e50;
+    /* Notifications */
+    --notification-text-color: #26352e;
     --notification-background-color: #ffffff;
-    --success-color: #2ecc71;
-    --warning-color: #f39c12;
-    --error-color: #e74c3c;
     --notification-accent-color: var(--primary-color);
-}
 
-:root {
-    /* Modal styles */
-    --modal-border-color: #737a80;
-    --modal-background-color: #1d1d72;
-    --modal-text-color: #f5f5f5;
+    /* Dialogs and form controls */
+    --modal-border-color: #d4dfd6;
+    --modal-background-color: #ffffff;
+    --modal-text-color: #26352e;
     --modal-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
-    --modal-border-radius: 0.5rem;
+    --modal-border-radius: 0.75rem;
     --modal-padding: 1rem;
     --modal-gap: 0.5rem;
-    --modal-backdrop-color: rgba(23, 33, 43, 0.849);
-
-}
-
-:root {
-    /* Form styles */
-    --form-input-border-color: #737a80;
-    --form-input-background-color: #1d1d72;
-    --form-input-text-color: #f5f5f5;
-    --form-input-border-radius: 0.25rem;
+    --modal-backdrop-color: rgba(27, 41, 32, 0.48);
+    --form-input-border-color: #cbd8ce;
+    --form-input-background-color: #f8faf8;
+    --form-input-text-color: #26352e;
+    --form-input-border-radius: 0.4rem;
     --form-input-padding: 0.5rem;
     --form-input-gap: 0.5rem;
-}
 
-:root {
-    /* Filter and sort styles */
+    /* Filters and scrollbars */
     --filter-sort-bg-color: #ffffff;
-    --filter-sort-border: var(--section-border-width) var(--section-border-style) #000000;
-    --filter-sort-border-radius: var(--section-border-radius);
+    --filter-sort-border: 1px solid #dce5dd;
+    --filter-sort-border-radius: 0.65rem;
     --filter-sort-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
     --filter-sort-padding: 0.5rem;
     --filter-sort-gap: 0.5rem;
-}
-
-:root {
-    /* scrollbar styles */
     --scrollbar-width: 0.5rem;
-    --scrollbar-track-color: #f1f1f1;
-    --scrollbar-thumb-color: #888;
-    --scrollbar-thumb-hover-color: #555;
-    --scrollbar-thumb-border: 1px solid #ccc;
+    --scrollbar-track-color: #edf1ed;
+    --scrollbar-thumb-color: #b8c8bc;
+    --scrollbar-thumb-hover-color: #91a797;
+    --scrollbar-thumb-border: 1px solid #edf1ed;
     --scrollbar-thumb-border-radius: 0.25rem;
     --scrollbar-track-border-radius: 0.25rem;
     --scrollbar-padding: 0.25rem;
 }
-
-
-

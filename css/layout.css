@@ -3,13 +3,17 @@
     padding: 0;
     box-sizing: border-box;  
     overflow-wrap: break-word;
-    outline: 1px dotted tomato;
 }
 
 body.app-body {
     background-color: var(--body-bg-color);
+    color: var(--app-text-color);
     font-size: 1rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-title {
+    color: var(--app-header-text-color);
 }
 
 .main-container {
@@ -278,13 +282,13 @@ ul.expense-list {
 select {
     padding: 0.1rem;
     border-radius: 0.5rem;
-    border: 1px solid rgb(41, 41, 44);
+    border: 1px solid var(--app-border-color);
     background-color: var(--app-surface-muted-color);
     color: var(--app-text-color);
     cursor: pointer;
     appearance: none;
     padding: .3rem 1.5rem 0.3rem 0.3rem;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e3e5e3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2334785b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.6rem center;
     background-size: 0.5rem;
