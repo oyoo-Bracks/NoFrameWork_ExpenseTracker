@@ -3,12 +3,12 @@
 .budget-dialog {
     margin: 0 auto;
     max-width: 32rem;
-    padding: 1rem;
+    padding: var(--dialog-padding);
     width: calc(100% - 2rem);
     position: fixed;
     top: 20vh;
     border-radius: var(--modal-border-radius);
-    border: 1px solid var(--modal-border-color);
+    border: var(--modal-border);
     box-shadow: var(--modal-box-shadow);
     background-color: var(--modal-background-color);
     color: var(--modal-text-color);
@@ -21,7 +21,7 @@
 .budget-form, .expense-form, .confirm-form {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--modal-gap);
     align-items: center;
     justify-content: center;
 }
@@ -29,45 +29,49 @@
 .expense-dialog {
     margin: 0 auto;
     max-width: 32rem;
-    padding: 1rem;
+    padding: var(--dialog-padding);
     width: calc(100% - 2rem);
     position: fixed;
     top: 20vh;
     border-radius: var(--modal-border-radius);
-    border: 1px solid var(--modal-border-color);
+    border: var(--modal-border);
     box-shadow: var(--modal-box-shadow);
     background-color: var(--modal-background-color);
     color: var(--modal-text-color);
 }
 
 dialog input {
-    padding: 0.5rem;
-    border: 1px solid var(--form-input-border-color);
+    padding: var(--form-input-padding);
+    border: var(--form-input-border);
     background-color: var(--form-input-background-color);
     color: var(--form-input-text-color);
     border-radius: var(--form-input-border-radius);
     font: inherit;
-    font-size: 0.95rem;
+    font-size: var(--form-input-font-size);
+}
+
+dialog input:focus-visible {
+    border-color: var(--form-input-focus-border-color);
 }
 
 dialog label {
-    font-size: 0.875rem;
-    color: var(--app-muted-text-color);
-    font-weight: 600;
-    margin-bottom: 0.25rem;
+    font-size: var(--form-label-font-size);
+    color: var(--form-label-color);
+    font-weight: var(--form-label-font-weight);
+    margin-bottom: var(--dialog-label-bottom-margin);
 }
 
 
 .confirm-dialog {
     margin: 0 auto;
     max-width: 32rem;
-    padding: 1rem;
+    padding: var(--dialog-padding);
     width: calc(100% - 2rem);
     position: fixed;
     top: 20vh;
-    border-radius: 0.5rem;
-    border: 1px solid var(--app-border-color);
-    box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    border-radius: var(--confirm-dialog-border-radius);
+    border: var(--confirm-dialog-border);
+    box-shadow: var(--confirm-dialog-box-shadow);
     background-color: var(--app-surface-raised-color);
     color: var(--modal-text-color);
 }

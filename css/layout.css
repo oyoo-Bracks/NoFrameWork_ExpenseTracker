@@ -14,8 +14,38 @@ body.app-body {
 
 .app-title {
     color: var(--app-header-text-color);
+    font-family: var(--app-title-font-family);
+    font-size: var(--app-title-font-size);
+    font-weight: var(--app-title-font-weight);
+    text-shadow: var(--app-header-text-shadow);
+}
+
+.budget-list-title,
+.expense-list-title {
+    color: var(--section-heading-color);
+    font-family: var(--section-heading-font-family);
+}
+
+.budget-label,
+.remaining-label {
+    color: var(--summary-label-color);
+}
+
+.budget-display,
+.remaining-display {
+    padding: var(--summary-value-padding);
+    border: var(--summary-value-border);
+    border-radius: var(--summary-value-radius);
+    background-color: var(--summary-value-bg-color);
     font-family: var(--app-font-family-rounded);
-    font-weight: 600;
+}
+
+.budget-display {
+    color: var(--budget-display-color);
+}
+
+.remaining-display {
+    color: var(--remaining-display-color);
 }
 
 .main-container {
@@ -61,6 +91,7 @@ body.app-body {
     border: var(--summary-section-border);
     padding: var(--summary-section-padding);
     border-radius: var(--summary-section-border-radius);
+    box-shadow: var(--summary-section-box-shadow);
     gap: var(--summary-section-gap);
 }
 
@@ -74,6 +105,7 @@ body.app-body {
     border: var(--budgets-section-border);
     border-radius: var(--budgets-section-border-radius);
     background-color: var(--budgets-section-bg-color);
+    box-shadow: var(--budgets-section-box-shadow);
 }
 
 /* expenses section */
@@ -85,11 +117,12 @@ body.app-body {
     position: sticky;
     top: 0;
 
-    gap: .7rem;
-    padding: 0.5rem;
+    gap: var(--expenses-section-gap);
+    padding: var(--expenses-section-padding);
     background-color: var(--expenses-section-bg-color);
     border: var(--expenses-section-border);
     border-radius: var(--expenses-section-border-radius);
+    box-shadow: var(--expenses-section-box-shadow);
 }
 
 /* expense list container */
@@ -132,7 +165,12 @@ li {
 .expense-filters {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--filter-sort-gap);
+    padding: var(--filter-sort-padding);
+    border: var(--filter-sort-border);
+    border-radius: var(--filter-sort-border-radius);
+    background-color: var(--filter-sort-bg-color);
+    box-shadow: var(--filter-sort-box-shadow);
     color: var(--expense-filters-text-color);
 }
 
@@ -163,9 +201,10 @@ li {
     grid-template-columns: 1fr 1fr;
     justify-items: start;
     align-items: center;
-    padding: 0.5rem;
+    padding: var(--expense-data-container-padding);
     background-color: var(--expense-data-container-bg-color);
-    border-radius: 0.5rem;
+    border: var(--expense-data-container-border);
+    border-radius: var(--expense-data-container-border-radius);
     height: 100%;
     gap: 0.3rem;
 }
@@ -191,13 +230,13 @@ span.list-item-amount, span.budget-list-item-amount {
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.2rem;
+    padding: var(--card-action-container-padding);
 }
 
 /*styles the expense list edit and delete buttons*/
 .list-item-button-container-div button {
-    padding: 0.2rem;
-    border-radius: 0.5rem;
+    padding: var(--card-action-button-padding);
+    border-radius: var(--card-action-button-radius);
     border: var(--list-item-button-border);
     cursor: pointer;
     width: 100%;
@@ -208,7 +247,7 @@ span.list-item-amount, span.budget-list-item-amount {
 .budget-list-item-button-container-div .budget-list-item-edit-button {
     background-color: var(--edit-button-color);
     color: var(--edit-button-text-color);
-    border: var(--edit-buton-border);
+    border: var(--edit-button-border);
 }
 
 /* all delete buttons*/
@@ -266,8 +305,8 @@ button:hover {
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
 }
 
 
@@ -278,45 +317,51 @@ ul.expense-list {
     gap: 0.5rem;
     max-height: 36rem;
     overflow-y: auto;
-    padding: 0.5rem;
+    padding: var(--expense-list-padding);
     min-height: 0;
 }
 
 /* styles all the select elements*/
 select {
-    padding: 0.1rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--app-border-color);
-    background-color: var(--app-surface-muted-color);
-    color: var(--app-text-color);
+    padding: var(--select-padding);
+    border-radius: var(--select-border-radius);
+    border: 1px solid var(--select-border-color);
+    background-color: var(--select-background-color);
+    color: var(--select-text-color);
     cursor: pointer;
     appearance: none;
-    padding: .3rem 1.5rem 0.3rem 0.3rem;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2334785b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: var(--select-arrow-image);
     background-repeat: no-repeat;
     background-position: right 0.6rem center;
     background-size: 0.5rem;
     width: max-content;
+
 }
+
+select:hover {
+    background-color: var(--select-hover-bg-color);
+    transform: translateY(-1px);
+}
+
 
 /* styles all the option elements*/
 option {
     background-color: var(--app-options-background-color);
-    border: 1px solid var(--app-border-color);
+    border: var(--option-border);
     color: var(--app-text-color);
 }
 
 /* styles all button elements*/
 button {
-    padding: 0.2rem;
-    border-radius: 0.5rem;
-    border: 0;
+    padding: var(--button-padding);
+    border-radius: var(--button-radius);
+    border: var(--button-border, 0);
     background-color: var(--button-background-color);
     color: var(--app-text-color);
     cursor: pointer;
     font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
 }
 
 /* budget card, contains budget data and edit/delete buttons */
@@ -362,10 +407,10 @@ ul.budget-list {
     justify-items: start;
     align-items: center;
     gap: 0.2rem;
-    padding: 0.2rem;
-    border-radius: 0.5rem;
+    padding: var(--budget-data-container-padding);
+    border-radius: var(--budget-data-container-border-radius);
     background-color: var(--budget-data-container-bg-color);
-    border: 0;
+    border: var(--budget-data-container-border);
     width: 100%;
 }
 
@@ -387,22 +432,19 @@ span.budget-list-item-name {
 
 /* styles the budget and remaining label*/
 span.budget-display, span.remaining-display {
-    padding: 0.2rem;
-    border-radius: 0.5rem;
-    background-color: var(--app-surface-muted-color);
-    border: 0;
     width: 100%;
-    color: var(--app-text-color);
     font-weight: 600;
     word-break: break-word;
 }
 
 /* hover effects for budget and expense cards */
-.budget-list-item:hover,
-.list-container:hover {
+.budget-list-item:hover {
     background-color: var(--budget-card-hover-bg-color);
 }
 
+.list-container:hover {
+    background-color: var(--expense-card-hover-bg-color);
+}
 
 /* styles the budget and expense list item data, global styling */
 span.budget-list-item-name,
@@ -417,7 +459,7 @@ span.list-item-date {
     width: 100%;
     padding: var(--list-data-padding);
     border-radius: var(--list-data-border-radius);
-    border:var(--list-data-border-border);
+    border: var(--list-data-border);
     background-color: var(--list-data-bg-color);
     color: var(--list-data-text-color);
     font-size: var(--list-data-font-size);
@@ -428,65 +470,65 @@ span.list-item-date {
 /* Softer type and clearer hierarchy within budget and expense cards */
 .budget-list-item-container-div > span,
 .list-item-container-div > span {
-    font-family: var(--app-font-family-rounded);
+    font-family: var(--list-data-font-family);
     line-height: 1.4;
 }
 
 span.budget-list-item-name {
-    color: var(--card-heading-color);
-    font-size: 1rem;
-    font-weight: 600;
+    color: var(--budget-name-color);
+    font-size: var(--budget-name-font-size);
+    font-weight: var(--budget-name-font-weight);
     background-color: var(--budget-name-bg-color);
     border-color: var(--budget-name-border-color);
-    padding: 0.5rem;
+    padding: var(--budget-name-padding);
 }
 
 span.budget-list-item-amount {
-    color: var(--card-heading-color);
-    background-color: var(--card-highlight-bg-color);
-    border-color: var(--card-highlight-border-color);
-    font-size: 1rem;
-    font-weight: 700;
+    color: var(--budget-amount-color);
+    background-color: var(--budget-amount-bg-color);
+    border-color: var(--budget-amount-border-color);
+    font-size: var(--budget-amount-font-size);
+    font-weight: var(--budget-amount-font-weight);
 }
 
 span.list-item-amount {
-    color: var(--card-heading-color);
-    background-color: var(--card-highlight-bg-color);
-    border-color: var(--card-highlight-border-color);
-    font-size: 1rem;
-    font-weight: 700;
+    color: var(--expense-amount-color);
+    background-color: var(--expense-amount-bg-color);
+    border-color: var(--expense-amount-border-color);
+    font-size: var(--expense-amount-font-size);
+    font-weight: var(--expense-amount-font-weight);
 }
 
 span.budget-list-item-date {
-    color: var(--card-muted-text-color);
-    background-color: transparent;
-    border-color: transparent;
-    font-size: 0.8rem;
-    font-weight: 500;
+    color: var(--budget-date-color);
+    background-color: var(--budget-date-bg-color);
+    border-color: var(--budget-date-border-color);
+    font-size: var(--budget-date-font-size);
+    font-weight: var(--budget-date-font-weight);
 }
 
 span.list-item-date {
-    color: var(--card-muted-text-color);
+    color: var(--expense-date-color);
     background-color: var(--expense-date-bg-color);
-    border-color: transparent;
-    font-size: 0.8rem;
-    font-weight: 500;
+    border-color: var(--expense-date-border-color);
+    font-size: var(--expense-date-font-size);
+    font-weight: var(--expense-date-font-weight);
 }
 
 span.list-item-category {
-    color: var(--card-category-text-color);
-    background-color: var(--card-category-bg-color);
-    border-color: transparent;
-    font-size: 0.8rem;
-    font-weight: 600;
+    color: var(--expense-category-color);
+    background-color: var(--expense-category-bg-color);
+    border-color: var(--expense-category-border-color);
+    font-size: var(--expense-category-font-size);
+    font-weight: var(--expense-category-font-weight);
 }
 
 span.list-item-description {
-    color: var(--card-heading-color);
+    color: var(--expense-description-color);
     background-color: var(--expense-description-bg-color);
     border-color: var(--expense-description-border-color);
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: var(--expense-description-font-size);
+    font-weight: var(--expense-description-font-weight);
 }
 
 /*styles the budget and expense list item amount for emphasis */
