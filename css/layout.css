@@ -7,27 +7,79 @@
 
 
 body.app-body {
-    background-color: var(--app-background-color);
-    color: var(--app-text-color);
-    font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.45;
+    background-color: var(--body-bg-color);
+    font-size: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .main-container {
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
-    padding: 0.5rem;
     margin:auto;
     margin-top: 1rem;
-    background-color: var(--app-surface-color);
-    box-shadow: 0 0.75rem 2rem rgba(37, 41, 54, 0.06);
-    border: 1px solid var(--app-border-color);
-    border-radius: var(--app-border-radius);
-
     width: 95vw;
     max-height:auto;
+
+    background-color: var(--main-container-bg-color);
+    border-radius: var(--main-container-border-radius);
+    border: var(--main-container-border);
+    box-shadow: var(--main-container-box-shadow);
+    gap: var(--main-container-gap);
+    padding: var(--main-container-padding);
+   
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    background-color: var(--app-header-bg-color);
+    border: var(--app-header-border);
+    border-radius: var(--app-header-border-radius);
+    padding: var(--app-header-padding);
+    box-shadow: var(--app-header-box-shadow);
+    gap: var(--app-header-gap);
+    
+}
+
+.summary-section {
+    display: grid;
+    grid-template-columns: max-content 1fr max-content;
+    align-items: center;
+    justify-items: start;
+
+    background-color: var(--summary-section-bg-color);
+    border: var(--summary-section-border);
+    padding: var(--summary-section-padding);
+    border-radius: var(--summary-section-border-radius);
+    gap: var(--summary-section-gap);
+}
+
+.budgets-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--budgets-section-gap);
+    padding: var(--budgets-section-padding);
+    border: var(--budgets-section-border);
+    border-radius: var(--budgets-section-border-radius);
+    background-color: var(--budgets-section-bg-color);
+}
+
+.expenses-section {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    max-height: 100%;
+    position: sticky;
+    top: 0;
+
+    gap: .7rem;
+    padding: 0.5rem;
+    background-color: var(--expenses-section-bg-color);
+    border: var(--expenses-section-border);
+    border-radius: var(--expenses-section-border-radius);
 }
 
 .sub-container {
@@ -37,20 +89,6 @@ body.app-body {
     border: 1px solid var(--app-border-color);
     border-radius: var(--app-border-radius);
     height: 100%;
-}
-
-.expenses-section {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: .7rem;
-    padding: 0.5rem;
-    background-color: var(--app-surface-raised-color);
-    border: 1px solid var(--app-border-color);
-    border-radius: var(--app-border-radius);
-    max-height: 100%;
-    position: sticky;
-    top: 0;
 }
 
 li {
@@ -87,15 +125,7 @@ li {
     gap: 0.5rem;
 }
 
-.budgets-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    border: 1px solid var(--app-border-color);
-    border-radius: var(--app-border-radius);
-    background-color: var(--app-surface-raised-color);
-}
+
 
 .budget-summary {
     display: flex;
@@ -348,17 +378,7 @@ div.summary-item.remaining-summary {
 }
 
 
-.summary-section {
-    display: grid;
-    grid-template-columns: max-content 1fr max-content;
-    gap: 0.2rem;
-    align-items: center;
-    justify-items: start;
-    background-color: var(--app-surface-raised-color);
-    border: 1px solid var(--app-border-color);
-    padding: 0.5rem;
-    border-radius: 0.5rem;
-}
+
 
  
 span.budget-display,span.remaining-display {
@@ -472,12 +492,3 @@ span.budget-display,span.remaining-display {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.app-header {
-    display: flex;
-    padding: 0.5rem;
-    justify-content: space-between;
-    background-color: var(--app-surface-raised-color);
-    border: 1px solid var(--app-border-color);
-    border-radius: var(--app-border-radius);
-    width: 100%;
-}
