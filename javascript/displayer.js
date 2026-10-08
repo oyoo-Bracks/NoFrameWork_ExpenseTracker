@@ -1,5 +1,5 @@
 import { dataState } from "./dataState.js";
-import { expenseList, budgetDisplay, budgetList} from "./home.js";
+import { expenseList, budgetDisplay, budgetList, setButtons} from "./home.js";
 import {
     elementBuilder,
     budgetListElemItemBuilder,
@@ -12,6 +12,7 @@ import { sortExpenses, filterExpenses } from "./sorting-filtering.js";
 
 //==========================Display Functions ==========================
 export function updateDisplay() {
+    setButtons();
     buildSortOrderOptions();
     buildFilterOptions();
     buildCategoryOptions();

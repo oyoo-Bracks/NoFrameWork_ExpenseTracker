@@ -227,6 +227,7 @@ function startApp () {
     console.table("selectFilterButton.value: ", selectFilterButton.value);
     console.table("dataState.sortingOrder: ", dataState.sortingOrder);
     console.table("dataState.filteringMethod: ", dataState.filteringMethod);
+    
     updateDisplay();
     
 }
@@ -238,4 +239,24 @@ function useInitialData() {
         (total, budget) => total + Number(budget.amount),
         0
     );
+}
+
+export function setButtons() {
+    if (dataState.expenseArray.length === 0 ) {
+        buttonClearExpenses.disabled = true;
+        buttonClearExpenses.classList.add("disabled-button");
+    }
+    else {
+        buttonClearExpenses.disabled = false;
+        buttonClearExpenses.classList.remove("disabled-button");
+    }
+
+    if (dataState.budgetArray.length === 0 ) {
+        buttonClearBudget.disabled = true;
+        buttonClearBudget.classList.add("disabled-button");
+    }  
+    else {
+        buttonClearBudget.disabled = false;
+        buttonClearBudget.classList.remove("disabled-button");
+    }
 }
