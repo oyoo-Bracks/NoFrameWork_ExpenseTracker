@@ -20,20 +20,20 @@
     --main-container-bg-color: #e9eee9;
     --main-container-border-radius: 1rem;
     --main-container-border: 1px solid #dce5dd;
-    --main-container-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+    --main-container-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.644);
     --main-container-padding: 1rem;
     --main-container-gap: 1rem;
 
     /* Header */
-    --app-header-bg-color: #285c45;
+    --app-header-bg-color: #485f55b0;
     --app-header-border: 1px solid #285c45;
     --app-header-border-radius: 0.75rem;
-    --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --app-header-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0);
     --app-header-padding: 0.85rem 1rem;
     --app-header-gap: 0.5rem;
     --app-header-font-size: 1.5rem;
     --app-header-font-weight: 600;
-    --app-header-text-color: #f7fbf8;
+    --app-header-text-color: #d5e6e5;
     --app-header-text-shadow: none;
 
     /* Summary */
@@ -72,19 +72,22 @@
     --expense-filters-text-color: #52635a;
 
     /* Cards */
-    --budget-card-bg-color: #ffffff;
-    --budget-card-border: 1px solid #dce5dd;
+    --budget-card-bg-color: #def1e4;
+    --budget-card-border: 1px solid #97aa99;
     --budget-card-border-radius: 0.65rem;
-    --budget-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --budget-card-box-shadow: 0 1rem 3rem rgba(79, 133, 108, 0.212);
     --budget-card-padding: 0.6rem;
     --budget-card-hover-bg-color: #f4f8f4;
-    --expense-card-bg-color: #ffffff;
-    --expense-card-border: 1px solid #dce5dd;
+    --budget-data-container-bg-color: #a4bebd;
+
+    --expense-card-bg-color: #f3e5e5;
+    --expense-card-border: 1px solid #c593a8;
     --expense-card-border-radius: 0.65rem;
-    --expense-card-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0.18);
+    --expense-card-box-shadow: 0 1rem 3rem rgba(73, 32, 41, 0.144);
     --expense-card-padding: 0.6rem;
     --expense-card-gap: 0.5rem;
     --expense-card-hover-bg-color: #f4f8f4;
+    --expense-data-container-bg-color: #e0c7c9;
     --budget-card-gap: 0.5rem;
 
     /* Data fields */
@@ -102,12 +105,14 @@
     --add-button-color: #34785b;
     --add-button-text-color: #ffffff;
     --add-button-hover-color: #286448;
-    --edit-button-color: #e8efe9;
+    --edit-button-color: #cce6df;
     --edit-button-text-color: #315c43;
+    --edit-buton-border: 1px solid rgb(101, 131, 136);
     --edit-button-hover-color: #d8e7db;
     --delete-button-color: #b84d46;
-    --delete-button-bg-color: #b84d46;
+    --delete-button-bg-color: #bb6963;
     --delete-button-text-color: #ffffff;
+    --delete-button-border: 1px solid #b84d46;
     --delete-button-hover-color: #9f3e38;
     --clear-button-bg-color: #f4e8e6;
     --clear-button-text-color: #99443d;

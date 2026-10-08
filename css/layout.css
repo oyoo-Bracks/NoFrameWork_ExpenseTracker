@@ -162,7 +162,7 @@ li {
     justify-items: start;
     align-items: center;
     padding: 0.5rem;
-    background-color: var(--app-surface-muted-color);
+    background-color: var(--expense-data-container-bg-color);
     border-radius: 0.5rem;
     height: 100%;
     gap: 0.3rem;
@@ -206,6 +206,7 @@ span.list-item-amount, span.budget-list-item-amount {
 .budget-list-item-button-container-div .budget-list-item-edit-button {
     background-color: var(--edit-button-color);
     color: var(--edit-button-text-color);
+    border: var(--edit-buton-border);
 }
 
 /* all delete buttons*/
@@ -213,6 +214,7 @@ span.list-item-amount, span.budget-list-item-amount {
 .budget-list-item-button-container-div .budget-list-item-delete-button {
     background-color: var(--delete-button-bg-color);
     color: var(--delete-button-text-color);
+    border: var(--delete-button-border);
 }
 
 /* budget and expense add buttons */
@@ -360,7 +362,7 @@ ul.budget-list {
     gap: 0.2rem;
     padding: 0.2rem;
     border-radius: 0.5rem;
-    background-color: var(--app-surface-muted-color);
+    background-color: var(--budget-data-container-bg-color);
     border: 0;
     width: 100%;
 }
