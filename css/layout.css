@@ -9,11 +9,13 @@ body.app-body {
     background-color: var(--body-bg-color);
     color: var(--app-text-color);
     font-size: 1rem;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--app-font-family);
 }
 
 .app-title {
     color: var(--app-header-text-color);
+    font-family: var(--app-font-family-rounded);
+    font-weight: 600;
 }
 
 .main-container {
@@ -421,6 +423,70 @@ span.list-item-date {
     font-size: var(--list-data-font-size);
     font-weight: var(--list-data-font-weight);
 
+}
+
+/* Softer type and clearer hierarchy within budget and expense cards */
+.budget-list-item-container-div > span,
+.list-item-container-div > span {
+    font-family: var(--app-font-family-rounded);
+    line-height: 1.4;
+}
+
+span.budget-list-item-name {
+    color: var(--card-heading-color);
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: var(--budget-name-bg-color);
+    border-color: var(--budget-name-border-color);
+    padding: 0.5rem;
+}
+
+span.budget-list-item-amount {
+    color: var(--card-heading-color);
+    background-color: var(--card-highlight-bg-color);
+    border-color: var(--card-highlight-border-color);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+span.list-item-amount {
+    color: var(--card-heading-color);
+    background-color: var(--card-highlight-bg-color);
+    border-color: var(--card-highlight-border-color);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+span.budget-list-item-date {
+    color: var(--card-muted-text-color);
+    background-color: transparent;
+    border-color: transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+span.list-item-date {
+    color: var(--card-muted-text-color);
+    background-color: var(--expense-date-bg-color);
+    border-color: transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+span.list-item-category {
+    color: var(--card-category-text-color);
+    background-color: var(--card-category-bg-color);
+    border-color: transparent;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+span.list-item-description {
+    color: var(--card-heading-color);
+    background-color: var(--expense-description-bg-color);
+    border-color: var(--expense-description-border-color);
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
 /*styles the budget and expense list item amount for emphasis */
