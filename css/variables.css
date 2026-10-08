@@ -59,6 +59,8 @@
     --expense-category-border-color: #d3e5d7;
     --expense-description-color: #59464a;
     --budget-name-padding: 0.5rem;
+    --select-hover-bg-color: #d6dedfd3;
+    
     /* Main container */
     --main-container-bg-color: #e9eee9;
     --main-container-border-radius: 1rem;
@@ -128,20 +130,20 @@
     --budget-card-border-radius: 0.65rem;
     --budget-card-box-shadow: 0 0.2rem 0.6rem rgba(48, 91, 64, 0.08);
     --budget-card-padding: 0.6rem;
-    --budget-card-hover-bg-color: #f4f8f4;
+    --budget-card-hover-bg-color: #c4dbc4;
     --budget-data-container-bg-color: #e4eee6;
     --budget-data-container-padding: 0.5rem;
     --budget-data-container-border: 1px solid #d5e3d8;
     --budget-data-container-border-radius: 0.5rem;
 
-    --expense-card-bg-color: #fbf5f5;
+    --expense-card-bg-color: #f0e1e1;
     --expense-card-border: 1px solid #ecdede;
     --expense-card-border-radius: 0.65rem;
     --expense-card-box-shadow: 0 0.2rem 0.6rem rgba(91, 57, 60, 0.07);
     --expense-card-padding: 0.6rem;
     --expense-card-gap: 0.5rem;
-    --expense-card-hover-bg-color: #e7d4d4;
-    --expense-data-container-bg-color: #f5eaea;
+    --expense-card-hover-bg-color: #e7b4b4;
+    --expense-data-container-bg-color: #e9d7d7;
     --expense-data-container-padding: 0.5rem;
     --expense-data-container-border: 1px solid #eadbdb;
     --expense-data-container-border-radius: 0.5rem;

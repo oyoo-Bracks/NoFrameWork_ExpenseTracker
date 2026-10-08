@@ -335,7 +335,14 @@ select {
     background-position: right 0.6rem center;
     background-size: 0.5rem;
     width: max-content;
+
 }
+
+select:hover {
+    background-color: var(--select-hover-bg-color);
+    transform: translateY(-1px);
+}
+
 
 /* styles all the option elements*/
 option {
