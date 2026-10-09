@@ -133,19 +133,19 @@
     --budget-card-hover-bg-color: #d2e8d7;
     --budget-data-container-bg-color: #f0f7f1;
     --budget-data-container-padding: 0.5rem;
-    --budget-data-container-border: 1px solid #bfd5c4;
+    --budget-data-container-border: 1px solid transparent;
     --budget-data-container-border-radius: 0.5rem;
 
-    --expense-card-bg-color: #f8e8e6;
-    --expense-card-border: 1px solid #e3bcb7;
+    --expense-card-bg-color: #ebcdc9;
+    --expense-card-border: 2px solid #d39797;
     --expense-card-border-radius: 0.65rem;
     --expense-card-box-shadow: 0 0.2rem 0.6rem rgba(102, 43, 37, 0.1);
     --expense-card-padding: 0.6rem;
     --expense-card-gap: 0.5rem;
-    --expense-card-hover-bg-color: #f2d8d4;
+    --expense-card-hover-bg-color: #dab8b3;
     --expense-data-container-bg-color: #fff5f3;
     --expense-data-container-padding: 0.5rem;
-    --expense-data-container-border: 1px solid #e5c4c0;
+    --expense-data-container-border: 1px solid transparent;
     --expense-data-container-border-radius: 0.5rem;
     --budget-card-gap: 0.5rem;
 
@@ -164,9 +164,9 @@
     --add-button-color: #34785b;
     --add-button-text-color: #ffffff;
     --add-button-hover-color: var(--primary-hover-color);
-    --edit-button-color: #e5efe7;
-    --edit-button-text-color: #315c43;
-    --edit-button-border: 1px solid #d2e1d5;
+    --edit-button-color: #e4edf5;
+    --edit-button-text-color: #31445c;
+    --edit-button-border: 1px solid #b4b4be;
     --edit-button-hover-color: #d8e7db;
     --delete-button-color: #b85d55;
     --delete-button-bg-color: var(--delete-button-color);
