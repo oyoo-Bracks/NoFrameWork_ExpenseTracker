@@ -20,6 +20,7 @@ export function updateDisplay() {
     updateBudgetDisplay();
     updateBudgetListDisplay();
     updateRemainingDisplay();
+    updateTotalExpenseDisplay();
     updateExpenseListDisplay();
     showDataStateObject();
 }
@@ -45,10 +46,17 @@ export function updateRemainingDisplay(value = dataState.remaining) {
     remainingDisplay.textContent = formatCurrency(value);
 }
 
+export function updateTotalExpenseDisplay() {
+    const totalExpense = dataState.expenseArray.reduce(
+        (total, expense) => total + Number(expense.amount),
+        0
+    );
+    document.querySelector('.total-expense-display').textContent = formatCurrency(totalExpense);
+}
+
 export function updateExpenseListDisplay() {
-    dataState.listToDisplay = dataState.expenseArray;
-    sortExpenses();
     filterExpenses();
+    sortExpenses();
     if (dataState.listToDisplay.length === 0) {
         const emptyListItem = elementBuilder("span", "empty-list-item", "No Expenses yet");
         expenseList.replaceChildren(emptyListItem);
