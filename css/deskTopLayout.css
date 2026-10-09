@@ -28,11 +28,40 @@
         justify-items: center;
     }
 
-    .summary-section {
+    section.summary-section {
         grid-area: summary;
         display: grid;
-        grid-template-columns: max-content max-content 1fr;
+        gap: var(--summary-section-gap);
+        padding: var(--summary-section-padding);
+        grid-template-columns: max-content max-content max-content; ;
+        grid-template-rows: 1fr 1fr;
+        grid-template-areas: 
+            "budget-label budget-display currency-control"
+            "remaining-label remaining-display .";
     }
+
+    span.budget-label {
+        grid-area: budget-label;
+        align-self: center;
+    }
+    span.budget-display {
+        grid-area: budget-display;
+        align-self: center;
+    }
+    label.currency-control {
+        grid-area: currency-control;
+        align-self: center;
+    }
+    span.remaining-label {
+        grid-area: remaining-label;
+        align-self: center;
+    }
+    span.remaining-display {
+        grid-area: remaining-display;
+        align-self: center;
+    }
+
+    
 
     .budgets-section {
         grid-area: budgets;
@@ -90,6 +119,12 @@
         gap: 1rem;
     }
 
+    label.sort-method-control, label.sort-order-control {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
     div.budget-list-item-container-div {
         display: flex;
         flex-direction: column;
@@ -109,6 +144,12 @@
 
     div.list-item-button-container-div > button {
         width: 100%;
+    }
+
+    div.list-container {
+       display: grid;
+         grid-template-columns: 1fr max-content;
+          gap: 0.5rem;
     }
 
 
