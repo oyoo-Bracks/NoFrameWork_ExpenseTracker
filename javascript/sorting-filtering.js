@@ -1,10 +1,9 @@
 import {dataState} from "./dataState.js";
-import {selectFilterButton} from "./home.js";
 
 export function sortExpenses() {
     switch (dataState.sortingMethod) {
        case "date":
-            dataState.expenseArray.sort((a, b) => {
+            dataState.listToDisplay = dataState.listToDisplay.toSorted((a, b) => {
                 if (dataState.sortingOrder === "ascending") {  
                    return Temporal.PlainDateTime.compare(a.date, b.date);
                 } else {
@@ -13,7 +12,7 @@ export function sortExpenses() {
             });
             break;
         case "amount":
-            dataState.expenseArray.sort((a, b) => {
+            dataState.listToDisplay = dataState.listToDisplay.toSorted((a, b) => {
                 if (dataState.sortingOrder === "ascending") {   
                     return a.amount - b.amount;
                 } else {
@@ -36,5 +35,4 @@ export function filterExpenses() {
             expense => expense.category === dataState.filteringMethod
         );
     }
-    selectFilterButton.value = dataState.filteringMethod;
 }

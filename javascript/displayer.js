@@ -46,9 +46,8 @@ export function updateRemainingDisplay(value = dataState.remaining) {
 }
 
 export function updateExpenseListDisplay() {
-    dataState.listToDisplay = dataState.expenseArray;
-    sortExpenses();
     filterExpenses();
+    sortExpenses();
     if (dataState.listToDisplay.length === 0) {
         const emptyListItem = elementBuilder("span", "empty-list-item", "No Expenses yet");
         expenseList.replaceChildren(emptyListItem);
