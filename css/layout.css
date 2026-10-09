@@ -3,6 +3,7 @@
     padding: 0;
     box-sizing: border-box;  
     overflow-wrap: break-word;
+    outline: 1px dotted red;
 }
 
 body.app-body {
@@ -48,6 +49,11 @@ body.app-body {
     color: var(--remaining-display-color);
 }
 
+select.currency-control {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
 .main-container {
     display: flex;
     flex-direction: column;
@@ -81,9 +87,15 @@ body.app-body {
 }
 
 /* summary section */
-.summary-section {
+section.summary-section {
     display: grid;
-    grid-template-columns: max-content 1fr max-content;
+    grid-template-columns: max-content 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    grid-template-areas: 
+        "budget-label currency-control"
+        "budget-display budget-display"
+        "remaining-label remaining-label"
+        "remaining-display remaining-display";
     align-items: center;
     justify-items: start;
 
@@ -93,6 +105,26 @@ body.app-body {
     border-radius: var(--summary-section-border-radius);
     box-shadow: var(--summary-section-box-shadow);
     gap: var(--summary-section-gap);
+}
+
+span.budget-label {
+    grid-area: budget-label;
+}
+span.budget-display {
+    grid-area: budget-display;
+}
+
+span.remaining-label {
+    grid-area: remaining-label;
+    
+}
+span.remaining-display {
+  grid-area: remaining-display;
+}
+
+.currency-control {
+    grid-area: currency-control;
+
 }
 
 /* budgets section */
@@ -198,7 +230,8 @@ li {
 /* expense card*/
 .list-container {
     display: grid;
-    grid-template-columns: 1fr max-content; 
+    grid-template-columns: 1fr ; 
+    grid-template-rows: 1fr max-content;
     background-color: var(--expense-card-bg-color);
     border: var(--expense-card-border);
     box-shadow: var(--expense-card-box-shadow);
@@ -240,9 +273,10 @@ span.list-item-amount, span.budget-list-item-amount {
 /* contains expense edit and delete buttons */
 .list-item-button-container-div {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: end;
+    gap: 0.3rem;
     padding: var(--card-action-container-padding);
 }
 
@@ -252,7 +286,7 @@ span.list-item-amount, span.budget-list-item-amount {
     border-radius: var(--card-action-button-radius);
     border: var(--list-item-button-border);
     cursor: pointer;
-    width: 100%;
+    width: max-content;
 }
 
 /*all edit buttons */
@@ -351,10 +385,21 @@ select {
 
 }
 
+/* styles the sort method and sort order container */
+.sort-method-control, .sort-order-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+}
+
 select:hover {
     background-color: var(--select-hover-bg-color);
     transform: translateY(-1px);
 }
+
+
 
 
 /* styles all the option elements*/
@@ -445,7 +490,7 @@ span.budget-list-item-name {
 
 /* styles the budget and remaining label*/
 span.budget-display, span.remaining-display {
-    width: 100%;
+    width: auto;
     font-weight: 600;
     word-break: break-word;
 }
@@ -468,6 +513,7 @@ span.list-item-description,
 span.list-item-amount,
 span.list-item-date {
     overflow-wrap: break-word;
+    word-break: break-word;
     min-width: 0;
     width: 100%;
     padding: var(--list-data-padding);
