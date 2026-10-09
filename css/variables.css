@@ -66,11 +66,11 @@
     --main-container-border-radius: 1rem;
     --main-container-border: 1px solid #cbd8ce;
     --main-container-box-shadow: 0 1rem 2.5rem rgba(34, 57, 43, 0.1);
-    --main-container-padding: 1rem;
+    --main-container-padding: 0.5rem;
     --main-container-gap: 1rem;
 
     /* Header */
-    --app-header-bg-color: #244c37;
+    --app-header-bg-color: #628171;
     --app-header-border: 1px solid #244c37;
     --app-header-border-radius: 0.75rem;
     --app-header-box-shadow: 0 0.4rem 1rem rgba(34, 57, 43, 0.12);
@@ -90,7 +90,7 @@
     --summary-section-border-radius: 0.75rem;
     --summary-section-box-shadow: 0 0.35rem 1rem rgba(34, 57, 43, 0.07);
     --summary-section-padding: 0.85rem 1rem;
-    --summary-section-gap: 0.75rem;
+    --summary-section-gap: 0.2rem;
     --summary-label-color: #485b50;
     --summary-value-bg-color: #edf5ef;
     --summary-value-border: 1px solid #c8d9cd;
@@ -104,12 +104,12 @@
     --budgets-section-border: 1px solid #cbd8ce;
     --budgets-section-border-radius: 0.75rem;
     --budgets-section-box-shadow: 0 0.35rem 1rem rgba(34, 57, 43, 0.07);
-    --budgets-section-padding: 0.85rem;
+    --budgets-section-padding: 0.5rem 0.7rem;
     --budgets-section-gap: 0.65rem;
-    --budget-container-bg-color: #f0f6f1;
+    --budget-container-bg-color: #c5cec6;
     --budget-container-border: 1px solid #ccdbcf;
     --budget-container-border-radius: 0.65rem;
-    --budget-container-padding: 0.5rem;
+    --budget-container-padding: 0.3rem;
     --budget-container-gap: 0.5rem;
 
     /* Expenses */
@@ -119,7 +119,7 @@
     --expenses-section-box-shadow: 0 0.35rem 1rem rgba(34, 57, 43, 0.07);
     --expenses-section-padding: 0.5rem;
     --expenses-section-gap: 0.7rem;
-    --expenses-container-bg-color: #f8f1f0;
+    --expenses-container-bg-color: #e0d8d6;
     --expense-container-border: 1px solid #e3cbc8;
     --expense-container-border-radius: 0.65rem;
     --expense-filters-text-color: #4e403e;
@@ -129,28 +129,28 @@
     --budget-card-border: 1px solid #a9cbb2;
     --budget-card-border-radius: 0.65rem;
     --budget-card-box-shadow: 0 0.2rem 0.6rem rgba(31, 77, 48, 0.12);
-    --budget-card-padding: 0.6rem;
+    --budget-card-padding: 0.4rem;
     --budget-card-hover-bg-color: #d2e8d7;
     --budget-data-container-bg-color: #f0f7f1;
-    --budget-data-container-padding: 0.5rem;
+    --budget-data-container-padding: 0.3rem;
     --budget-data-container-border: 1px solid transparent;
     --budget-data-container-border-radius: 0.5rem;
 
     --expense-card-bg-color: #ebcdc9;
     --expense-card-border: 2px solid #d39797;
     --expense-card-border-radius: 0.65rem;
-    --expense-card-box-shadow: 0 0.2rem 0.6rem rgba(102, 43, 37, 0.1);
-    --expense-card-padding: 0.6rem;
-    --expense-card-gap: 0.5rem;
+    --expense-card-box-shadow: 0 0.2rem 0.6rem rgba(102, 44, 37, 0.12);
+    --expense-card-padding: 0.3rem;
+    --expense-card-gap: 0.3rem;
     --expense-card-hover-bg-color: #dab8b3;
     --expense-data-container-bg-color: #fff5f3;
-    --expense-data-container-padding: 0.5rem;
+    --expense-data-container-padding: 0.3rem;
     --expense-data-container-border: 1px solid transparent;
     --expense-data-container-border-radius: 0.5rem;
     --budget-card-gap: 0.5rem;
 
     /* Data fields */
-    --list-data-padding: 0.4rem;
+    --list-data-padding: 0.2rem;
     --list-data-border-radius: 0.4rem;
     --list-data-border: 1px solid #d2ded5;
     --list-data-bg-color: #ffffff;
@@ -177,13 +177,13 @@
     --clear-button-text-color: #99443d;
     --clear-button-hover-color: #eed9d6;
     --list-item-button-border: 1px solid transparent;
-    --card-action-container-padding: 0.2rem;
+    --card-action-container-padding: 0rem;
     --card-action-button-padding: 0.35rem 0.45rem;
     --card-action-button-radius: 0.45rem;
     --button-radius: 0.5rem;
-    --button-padding: 0.45rem 0.65rem;
+    --button-padding: 0.4rem 0.4rem;
     --button-border: 0;
-    --button-font-size: 0.875rem;
+    --button-font-size: 0.750rem;
     --button-font-weight: 600;
 
     /* Notifications */
@@ -235,8 +235,8 @@
     --filter-sort-border: 1px solid #dce5dd;
     --filter-sort-border-radius: 0.65rem;
     --filter-sort-box-shadow: 0 1rem 3rem rgba(37, 41, 54, 0);
-    --filter-sort-padding: 0.5rem;
-    --filter-sort-gap: 0.5rem;
+    --filter-sort-padding: 0.3rem;
+    --filter-sort-gap: 0.3rem;
     --select-border-color: var(--app-control-border-color);
     --select-background-color: var(--app-control-background-color);
     --select-text-color: var(--app-control-text-color);
